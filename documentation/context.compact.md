@@ -71,3 +71,19 @@ Validar manualmente no navegador o filtro de presencas com muitos jogadores cada
 
 
 
+
+## Etapa Atual
+
+Etapa 19 - Presenca em Massa na Partida implementada em 2026-08-10.
+
+Implementado:
+
+- `app/services/matches.py`: `set_all_attendance` marca todos os jogadores ativos e remove todas as presencas quando `present=false`.
+- `app/routers/match_pages.py`: endpoint `POST /partidas/{match_id}/presencas/todos`.
+- `app/templates/matches/detail.html`: botao alterna entre `Marcar todos` e `Desmarcar todos` conforme todos os ativos estejam presentes, apenas quando nao ha sorteio salvo.
+- `tests/test_matches.py`: testes de servico, fluxo HTML e bloqueio em partida ja sorteada.
+
+Pendencia:
+
+- Testes passaram: `pytest tests/test_matches.py` e `pytest`.
+- Validacao manual na tela de partida ainda nao executada.

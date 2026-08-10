@@ -139,7 +139,15 @@
     <section class="overflow-hidden rounded border border-[#affbff] bg-white shadow-sm">
       <div class="flex items-center justify-between gap-3 border-b border-[#d2fdfe] bg-[#fefac2]/60 px-4 py-3">
         <h2 class="text-base font-semibold">Presentes ({{ present_ids|length }})</h2>
-        <span class="rounded bg-white px-2 py-1 text-xs font-semibold text-slate-600">{{ active_players|length }} ativos</span>
+        <div class="flex items-center gap-2">
+          {% if active_players and not latest_draw %}
+            <form method="post" action="/partidas/{{ match.id }}/presencas/todos" hx-post="/partidas/{{ match.id }}/presencas/todos" hx-target="body">
+              <input type="hidden" name="present" value="{{ 'false' if all_active_present else 'true' }}">
+              <button class="h-8 rounded border border-[#febf97] bg-white px-3 text-xs font-semibold text-slate-700 transition hover:bg-[#fefac2] focus:outline-none focus:ring-2 focus:ring-[#febf97]" type="submit">{{ "Desmarcar todos" if all_active_present else "Marcar todos" }}</button>
+            </form>
+          {% endif %}
+          <span class="rounded bg-white px-2 py-1 text-xs font-semibold text-slate-600">{{ active_players|length }} ativos</span>
+        </div>
       </div>
       {% if active_players %}
         <div class="border-b border-[#d2fdfe] bg-white px-4 py-3">

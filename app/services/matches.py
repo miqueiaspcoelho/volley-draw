@@ -1,6 +1,6 @@
 ﻿from datetime import datetime
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.models import Attendance, Match, Player
@@ -75,6 +75,34 @@ def set_attendance(db: Session, match_id: int, player_id: int, present: bool) ->
             )
         )
         db.commit()
+    return get_match(db, match.id)
+
+
+def set_all_attendance(db: Session, match_id: int, present: bool) -> Match:
+    match = get_match(db, match_id)
+
+    if not present:
+        db.execute(delete(Attendance).where(Attendance.match_id == match_id))
+        db.commit()
+        return get_match(db, match.id)
+
+    current_player_ids = present_player_ids(match)
+    active_players = list_active_players(db)
+    for player in active_players:
+        if player.id in current_player_ids:
+            continue
+        db.add(
+            Attendance(
+                match_id=match_id,
+                player_id=player.id,
+                serving_snapshot=player.serving,
+                passing_snapshot=player.passing,
+                setting_snapshot=player.setting,
+                attacking_snapshot=player.attacking,
+                blocking_snapshot=player.blocking,
+            )
+        )
+    db.commit()
     return get_match(db, match.id)
 
 

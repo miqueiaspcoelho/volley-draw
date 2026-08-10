@@ -264,3 +264,15 @@ Status: concluida em 2026-08-04.
 
 
 
+
+## Etapa 19 - Presenca em Massa na Partida
+
+Status: concluida em 2026-08-10.
+
+- Objetivo: adicionar botao para marcar ou desmarcar todos os jogadores de uma partida.
+- Arquivos alterados: `app/services/matches.py`, `app/routers/match_pages.py`, `app/templates/matches/detail.html`, `tests/test_matches.py` e documentacao spec-driven.
+- Escopo: acao em massa de presenca na tela da partida, reutilizando o fluxo HTML existente.
+- Fora do escopo: banco, migracoes, algoritmo de sorteio, API externa, estetica geral e novas dependencias.
+- Testes: cobrir servico e fluxo HTML de marcar/desmarcar todos; executar suite automatizada.
+- Rollback: remover endpoint, botao e funcao `set_all_attendance`.
+- Conclusao: tela da partida permite marcar todos os jogadores ativos como presentes e desmarcar todas as presencas apenas quando nao ha sorteio salvo.

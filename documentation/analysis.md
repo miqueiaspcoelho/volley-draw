@@ -193,3 +193,25 @@ Impacto tecnico:
 
 - Sem alteracao de backend, banco, API externa ou regras de sorteio.
 - Risco principal: ocultar linhas no frontend sem feedback quando nao houver resultado.
+
+## Etapa 19 - Presenca em Massa na Partida
+
+Arquivos envolvidos:
+
+- `app/services/matches.py`: regra de marcar todos os jogadores ativos e limpar presencas da partida.
+- `app/routers/match_pages.py`: endpoint HTML para acao em massa.
+- `app/templates/matches/detail.html`: botao na secao Presentes.
+- `tests/test_matches.py`: cobertura do servico e do fluxo HTML.
+
+Fluxo:
+
+- A tela calcula se todos os jogadores ativos ja estao presentes e se a partida ainda nao possui sorteio salvo.
+- O botao envia `present=true` quando deve marcar todos e `present=false` quando deve desmarcar todos.
+- Marcar todos adiciona presencas ausentes apenas para jogadores ativos, preservando snapshots das notas atuais.
+- Desmarcar todos remove as presencas da partida.
+- Quando ja existe sorteio salvo, o botao nao e renderizado e o endpoint retorna erro sem modificar presencas.
+
+Riscos:
+
+- Jogadores inativos previamente presentes podem ficar ocultos na tela; por isso a acao de desmarcar todos limpa todas as presencas da partida.
+- A acao nao altera sorteios ja salvos, apenas a lista atual de presencas.

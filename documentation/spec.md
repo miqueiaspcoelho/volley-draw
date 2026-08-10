@@ -246,3 +246,23 @@ Time 6
 * Luene
 * Lucas lima
 
+
+## Feature 2026-08-10 - Presenca em massa
+
+Problema: em partidas com muitos jogadores, marcar ou desmarcar presencas uma a uma torna a preparacao lenta.
+
+Comportamento esperado:
+
+- Na tela de detalhe da partida, exibir um botao na secao Presentes quando houver jogadores ativos e a partida ainda nao tiver sorteio salvo.
+- Se nem todos os jogadores ativos estiverem presentes, o botao deve marcar todos os jogadores ativos como presentes.
+- Se todos os jogadores ativos estiverem presentes, o botao deve desmarcar as presencas da partida.
+- A acao deve preservar os formularios individuais de presenca e nao alterar o algoritmo de sorteio.
+- Partidas ja sorteadas nao devem exibir o botao nem aceitar alteracao de presencas em massa.
+
+Criterios de aceitacao:
+
+- O botao aparece na tela da partida sem sorteio junto ao contador de jogadores ativos.
+- Apos marcar todos, o contador de presentes reflete todos os jogadores ativos.
+- Apos desmarcar todos, o contador de presentes volta para zero.
+- Jogadores inativos nao sao marcados em massa.
+- Em partida ja sorteada, o botao nao aparece e o endpoint nao altera presencas.

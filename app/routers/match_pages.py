@@ -20,6 +20,7 @@ from app.services.matches import (
     list_active_players,
     list_matches,
     present_player_ids,
+    set_all_attendance,
     set_attendance,
 )
 
@@ -62,7 +63,22 @@ async def attendance_page(match_id: int, request: Request, db: Session = Depends
         return _render_detail(match_id, request, db, error="Nao foi possivel atualizar presenca.", status_code=400)
     return RedirectResponse(f"/partidas/{match_id}", status_code=status.HTTP_303_SEE_OTHER)
 
-
+@router.post("/{match_id}/presencas/todos", response_class=HTMLResponse)
+async def all_attendance_page(match_id: int, request: Request, db: Session = Depends(get_db)) -> HTMLResponse:
+    form = _last_form_values(await _urlencoded_form(request))
+    try:
+        if latest_draw_for_match(db, match_id) is not None:
+            return _render_detail(
+                match_id,
+                request,
+                db,
+                error="Partida ja sorteada nao permite alterar presencas em massa.",
+                status_code=400,
+            )
+        set_all_attendance(db, match_id=match_id, present=form.get("present") == "true")
+    except (MatchNotFoundError, ValueError):
+        return _render_detail(match_id, request, db, error="Nao foi possivel atualizar presencas.", status_code=400)
+    return RedirectResponse(f"/partidas/{match_id}", status_code=status.HTTP_303_SEE_OTHER)
 
 @router.post("/{match_id}/sortear", response_class=HTMLResponse)
 async def draw_match_page(match_id: int, request: Request, db: Session = Depends(get_db)) -> HTMLResponse:
@@ -121,6 +137,7 @@ def _render_detail(
     active_players = list_active_players(db)
     present_ids = present_player_ids(match)
     present_players = [player for player in active_players if player.id in present_ids]
+    all_active_present = bool(active_players) and all(player.id in present_ids for player in active_players)
     suggested_players_per_team = min(6, len(present_ids)) if present_ids else 6
     latest_draw = latest_draw_for_match(db, match_id)
     return templates.TemplateResponse(
@@ -132,6 +149,7 @@ def _render_detail(
             "active_players": active_players,
             "present_ids": present_ids,
             "present_players": present_players,
+            "all_active_present": all_active_present,
             "latest_draw": latest_draw,
             "share_text": format_whatsapp_draw(match, latest_draw) if latest_draw else None,
             "suggested_players_per_team": suggested_players_per_team,
