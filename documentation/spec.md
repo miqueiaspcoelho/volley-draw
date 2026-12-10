@@ -1,5 +1,9 @@
 # Volley Draw - Especificacao Inicial
 
+## Demanda em análise: salas de campeonato
+
+Consultar [especificação 0001](0001-championship-rooms.md). A proposta aguarda aprovação e confirmação do contrato externo; a exclusão de campeonatos abaixo refere-se ao MVP original.
+
 ## Problema
 
 O sorteio semanal de times de volei e feito manualmente em planilha, exigindo manutencao de jogadores, conferencia de nomes, atualizacao de habilidades, marcacao de presenca, montagem de payload, chamada manual de API externa e compartilhamento dos times.

@@ -1,5 +1,21 @@
 # Volley Draw - Plano Inicial
 
+## Plano proposto — especificação 0001
+
+Status: aprovado em 2026-12-10. Contrato dos schemas confirmado no código local da API; proteger token com Fernet e chave estável em ambiente.
+
+Execução: implementação e testes automatizados concluídos; migração `20261210_0003` aplicada ao Neon com autorização e revisão confirmada. Validações manuais, API real e concorrência em PostgreSQL isolado permanecem pendentes. Nenhum deploy foi realizado.
+
+1. Obter documentação/schema da API e definir autenticação, payload, erros, expiração, concorrência e idempotência; revisar a especificação caso necessário.
+2. Acrescentar modo de encontro, jogos e vínculo seguro da sala nos modelos e em nova migração; preservar registros casuais e impedir autogeração de mudanças em tabelas externas. Validar uma única head e PostgreSQL isolado quando disponível; não aplicar ao banco remoto.
+3. Implementar regras de jogos e classificação, com testes para inclusão, correção, exclusão, empate, desempate e novo sorteio.
+4. Implementar cliente HTTP e sincronização persistente, serializada e recuperável; testar versões, repetição, indisponibilidade, resposta perdida e ausência de vazamento de token.
+5. Integrar controles na página existente e validar criação, consulta, estados, cópia, republicação e encerramento, inclusive em telas móveis.
+6. Executar testes direcionados e `pytest`, verificar migração e regressão, atualizar documentação e registrar limitações. Preparar validação manual; não fazer deploy.
+7. Rollback: reverter código e migração somente após avaliar preservação dos dados de campeonatos e vínculos; não remover dados remotos automaticamente.
+
+Arquivos previstos: modelos, serviços e rotas de encontros/sorteios; novo cliente de salas e lógica de campeonato; templates `matches`; configuração, `migrations/env.py`, nova migration, testes e documentação. Ajustar lista após confirmação do contrato.
+
 ## Acompanhamento
 
 - Etapa 1 - Preparacao do Projeto: concluida em 2026-07-31.

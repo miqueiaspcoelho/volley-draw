@@ -1,6 +1,9 @@
 ﻿{% extends "base.html" %}
 
 {% block content %}
+  {% if match.mode == 'championship' %}
+    {% include 'matches/_championship.html' %}
+  {% endif %}
   <section class="space-y-5">
     <div class="rounded border border-[#affbff] bg-white px-4 py-4 shadow-sm sm:flex sm:items-center sm:justify-between sm:gap-4">
       <div>

@@ -28,6 +28,9 @@
       VOLLEY_DRAW_API_VERIFY_TLS: "true"
       VOLLEY_DRAW_SESSION_SECRET: change-me-before-production
       VOLLEY_DRAW_SESSION_COOKIE_SECURE: "false"
+      ROOM_API_URL: ${ROOM_API_URL:-https://apiteams-q4s3.onrender.com}
+      ROOM_API_TIMEOUT: ${ROOM_API_TIMEOUT:-45}
+      ROOM_TOKEN_ENCRYPTION_KEY: ${ROOM_TOKEN_ENCRYPTION_KEY:-}
     ports:
       - "8005:8000"
     command: >

@@ -1,0 +1,28 @@
+<section class="space-y-3 mb-4 rounded border border-[#affbff] bg-white p-4 shadow-sm" hx-get="/partidas/{{ match.id }}/sala/status" hx-trigger="every 5s" hx-swap="outerHTML">
+  <h2 class="text-lg font-semibold">Compartilhamento ao vivo</h2>
+  {% if not room %}
+    <p class="text-sm">Sala não criada.</p>
+    <form method="post" action="/partidas/{{ match.id }}/sala/criar"><button class="rounded bg-[#fe6960] px-4 py-2 text-white">Criar sala</button></form>
+  {% elif room.status == 'creating' %}
+    <p class="text-sm">Criando sala. A API pode levar alguns instantes para iniciar.</p>
+  {% elif room.status == 'create_failed' %}
+    <p class="text-sm text-red-700">Falha ao criar sala. Uma resposta perdida pode ter criado uma sala sem vínculo; ela expirará automaticamente.</p>
+    <form method="post" action="/partidas/{{ match.id }}/sala/criar" onsubmit="return confirm('Tentar criar outra sala?')"><button class="rounded border px-4 py-2">Tentar novamente</button></form>
+  {% else %}
+    <p class="text-sm">Código: <strong id="room-code">{{ room.code }}</strong> <button type="button" class="underline" onclick="navigator.clipboard.writeText(document.getElementById('room-code').textContent)">Copiar código</button></p>
+    {% if room.status == 'closed' %}<p class="text-sm">Sala encerrada.</p>
+    {% elif room.status == 'expired' %}<p class="text-sm">Sala expirada.</p>
+    {% elif room.lease_id %}<p class="text-sm">Publicando resultados ou processando solicitação...</p>
+    {% elif room.error %}<p class="text-sm text-red-700">Falha de comunicação. Publicação pendente.</p>
+    {% elif room.pending_snapshot or room.revision != room.published_revision %}<p class="text-sm">Publicação pendente.</p>
+    {% else %}<p class="text-sm">Sala ativa. Resultados sincronizados.</p>{% endif %}
+    {% if room.last_published_at %}<p class="text-sm">Última publicação: {{ room.last_published_at.strftime('%d/%m/%Y %H:%M UTC') }}</p>{% endif %}
+    <div class="flex flex-wrap gap-2 text-sm">
+      <a class="rounded border px-3 py-2" href="/partidas/{{ match.id }}/sala/consultar">Consultar dados publicados</a>
+      {% if room.status == 'active' %}
+      <form method="post" action="/partidas/{{ match.id }}/sala/publicar"><button class="rounded border px-3 py-2">Republicar</button></form>
+      <form method="post" action="/partidas/{{ match.id }}/sala/encerrar" onsubmit="return confirm('Encerrar esta sala?')"><button class="rounded border px-3 py-2 text-red-700">Encerrar sala</button></form>
+      {% endif %}
+    </div>
+  {% endif %}
+</section>

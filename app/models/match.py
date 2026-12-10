@@ -14,6 +14,7 @@ class Match(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     scheduled_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     status: Mapped[str] = mapped_column(String(30), nullable=False, default="draft")
+    mode: Mapped[str] = mapped_column(String(20), nullable=False, default="casual", server_default="casual")
     notes: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

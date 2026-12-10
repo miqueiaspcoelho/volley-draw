@@ -31,8 +31,10 @@ def get_match(db: Session, match_id: int) -> Match:
     return match
 
 
-def create_match(db: Session, scheduled_at: datetime, notes: str | None = None) -> Match:
-    match = Match(scheduled_at=scheduled_at, notes=notes or None, status="draft")
+def create_match(db: Session, scheduled_at: datetime, notes: str | None = None, mode: str = "casual") -> Match:
+    if mode not in {"casual", "championship"}:
+        raise ValueError("invalid mode")
+    match = Match(scheduled_at=scheduled_at, notes=notes or None, status="draft", mode=mode)
     db.add(match)
     db.commit()
     db.refresh(match)

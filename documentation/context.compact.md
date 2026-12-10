@@ -1,5 +1,16 @@
 # Volley Draw - Contexto Compacto
 
+## Demanda atual — salas de campeonato
+
+- Implementados modo, jogos, classificação, salas, Fernet e sincronização em segundo plano com lease persistido e reenvio do snapshot reservado. Reenvio pendente após reinício é manual; POST com resposta perdida pode deixar sala órfã.
+- Migration `20261210_0003` aplicada ao Neon com autorização e confirmada por `alembic current`. Suíte: 63 testes passaram, um aviso do TestClient; health check local retornou 200. Docker indisponível; pendentes testes de concorrência no PostgreSQL isolado, API real e validação manual responsiva.
+
+- Proposta numerada: `documentation/0001-championship-rooms.md`; análise e plano nos documentos correspondentes.
+- Especificação e plano aprovados; implementar as regras complementares do usuário.
+- Times estão no JSON do sorteio; jogos, placares e classificação foram implementados localmente.
+- Schemas confirmados no código local `apiTimes/models/room_model.py`; API usa Bearer e PUT idempotente por versão/conteúdo. Não acessar diretamente a tabela externa `rooms`.
+- Nenhuma mudança no banco remoto sem autorização. Empates proibidos; desempate por saldo, pontos marcados e nome; bloquear novo sorteio com jogos; Fernet via `ROOM_TOKEN_ENCRYPTION_KEY`.
+
 ## Proposito
 
 Aplicacao web responsiva para substituir planilha no cadastro de jogadores, organizacao de partidas e sorteio equilibrado de times de volei.

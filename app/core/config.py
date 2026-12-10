@@ -23,6 +23,9 @@ class Settings:
     draw_api_base_url: str = "https://apiteams-q4s3.onrender.com"
     draw_api_timeout: float = 20.0
     draw_api_verify_tls: bool = True
+    room_api_base_url: str = "https://apiteams-q4s3.onrender.com"
+    room_api_timeout: float = 45.0
+    room_token_encryption_key: str = ""
     session_secret: str = "dev-session-secret-change-me"
     session_cookie_secure: bool = False
     log_level: str = "INFO"
@@ -55,6 +58,9 @@ def get_settings() -> Settings:
         draw_api_base_url=_env_any(("DRAW_API_URL", "VOLLEY_DRAW_API_BASE_URL"), "https://apiteams-q4s3.onrender.com").rstrip("/"),
         draw_api_timeout=float(_env_any(("DRAW_API_TIMEOUT", "VOLLEY_DRAW_API_TIMEOUT"), "20")),
         draw_api_verify_tls=os.getenv("VOLLEY_DRAW_API_VERIFY_TLS", "true").lower() == "true",
+        room_api_base_url=_env("ROOM_API_URL", "https://apiteams-q4s3.onrender.com").rstrip("/"),
+        room_api_timeout=float(_env("ROOM_API_TIMEOUT", "45")),
+        room_token_encryption_key=_env("ROOM_TOKEN_ENCRYPTION_KEY", ""),
         session_secret=_env_any(("SECRET_KEY", "VOLLEY_DRAW_SESSION_SECRET"), "dev-session-secret-change-me"),
         session_cookie_secure=_env_bool(("SESSION_COOKIE_SECURE", "VOLLEY_DRAW_SESSION_COOKIE_SECURE"), False),
         log_level=_env("LOG_LEVEL", "INFO"),

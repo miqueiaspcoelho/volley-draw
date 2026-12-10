@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="rounded border border-[#affbff] bg-white p-4 shadow-sm space-y-3">
+  <h1 class="text-xl font-semibold">Dados publicados</h1>
+  <a href="/partidas/{{ match_id }}" class="text-sm text-slate-700 underline">Voltar ao encontro</a>
+  <pre class="overflow-x-auto whitespace-pre-wrap break-words text-sm">{{ published | tojson(indent=2) }}</pre>
+</section>
+{% endblock %}
