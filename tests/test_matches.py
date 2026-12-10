@@ -114,6 +114,21 @@ def test_matches_pages_create_match_and_mark_presence(client: TestClient, db_ses
     assert len(match.attendances) == 1
 
 
+def test_championship_attendance_keeps_player_anchor_after_update(client: TestClient, db_session: Session) -> None:
+    player_id = make_player(db_session, "Ana")
+    match = create_match(db_session, datetime(2026, 8, 3, 20, 0), mode="championship")
+    marked = client.post(
+        f"/partidas/{match.id}/presencas",
+        data={"player_id": str(player_id), "present": "true"},
+        follow_redirects=True,
+    )
+    assert marked.status_code == 200
+    assert "Presentes (1)" in marked.text
+    assert f'data-attendance-player-id="{player_id}"' in marked.text
+    assert "data-attendance-form" in marked.text
+    assert "window.scrollBy" in marked.text
+
+
 def test_matches_page_marks_and_unmarks_all_presence(client: TestClient, db_session: Session) -> None:
     make_player(db_session, "Ana")
     make_player(db_session, "Bia")
