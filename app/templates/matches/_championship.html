@@ -1,0 +1,31 @@
+<section class="space-y-4 mb-4 rounded border border-[#affbff] bg-white p-4 shadow-sm">
+  <h2 class="text-lg font-semibold">Campeonato</h2>
+  {% if championship_teams|length >= 2 %}
+  <form method="post" action="/partidas/{{ match.id }}/jogos" class="flex flex-wrap items-end gap-2">
+    <label class="grid text-sm">Time 1<select name="team_a" class="rounded border p-2">{% for team in championship_teams %}<option>{{ team }}</option>{% endfor %}</select></label>
+    <label class="grid text-sm">Pontos<input name="score_a" type="number" min="0" required class="w-20 rounded border p-2"></label>
+    <label class="grid text-sm">Time 2<select name="team_b" class="rounded border p-2">{% for team in championship_teams %}<option>{{ team }}</option>{% endfor %}</select></label>
+    <label class="grid text-sm">Pontos<input name="score_b" type="number" min="0" required class="w-20 rounded border p-2"></label>
+    <button class="rounded bg-[#fe6960] px-4 py-2 text-white">Registrar jogo</button>
+  </form>
+  {% else %}<p class="text-sm text-slate-600">Sorteie ao menos dois times para registrar jogos.</p>{% endif %}
+  {% for game in championship_games %}
+  <details class="rounded border p-3 text-sm"><summary>{{ game.team_a }} {{ game.score_a }} × {{ game.score_b }} {{ game.team_b }}</summary>
+    <form method="post" action="/partidas/{{ match.id }}/jogos" class="mt-2 flex flex-wrap items-end gap-2">
+      <input type="hidden" name="game_id" value="{{ game.id }}">
+      <select name="team_a" class="rounded border p-2">{% for team in championship_teams %}<option {% if game.team_a == team %}selected{% endif %}>{{ team }}</option>{% endfor %}</select>
+      <input name="score_a" type="number" min="0" value="{{ game.score_a }}" required class="w-20 rounded border p-2">
+      <select name="team_b" class="rounded border p-2">{% for team in championship_teams %}<option {% if game.team_b == team %}selected{% endif %}>{{ team }}</option>{% endfor %}</select>
+      <input name="score_b" type="number" min="0" value="{{ game.score_b }}" required class="w-20 rounded border p-2">
+      <button class="rounded bg-[#fe6960] px-4 py-2 text-white">Salvar correção</button>
+    </form>
+    <form method="post" action="/partidas/{{ match.id }}/jogos/{{ game.id }}/excluir" onsubmit="return confirm('Excluir resultado?')" class="mt-2"><button class="text-red-700">Excluir resultado</button></form>
+  </details>
+  {% endfor %}
+  {% if championship_standings %}
+  <div class="overflow-x-auto"><table class="w-full text-left text-sm"><caption class="text-left font-semibold">Classificação</caption>
+    <thead><tr><th>Pos.</th><th>Time</th><th>J</th><th>V</th><th>D</th><th>PM</th><th>PS</th><th>Saldo</th><th>Pontos</th></tr></thead>
+    <tbody>{% for row in championship_standings %}<tr><td>{{ row.position }}</td><td>{{ row.name }}</td><td>{{ row.played }}</td><td>{{ row.wins }}</td><td>{{ row.losses }}</td><td>{{ row.scored }}</td><td>{{ row.conceded }}</td><td>{{ row.balance }}</td><td>{{ row.points }}</td></tr>{% endfor %}</tbody>
+  </table></div>{% endif %}
+</section>
+{% include 'matches/_room.html' %}

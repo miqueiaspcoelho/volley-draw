@@ -1,7 +1,7 @@
 ﻿from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.models import Attendance, Draw, Player
+from app.models import Attendance, ChampionshipGame, Draw, Match, Player
 from app.schemas.draw import DrawPayload, DrawPlayerPayload, DrawRequest
 from app.services.draw_api import DrawApiClient
 from app.services.matches import MatchNotFoundError, get_match
@@ -33,8 +33,14 @@ def draw_match_teams(
     request: DrawRequest,
     client: DrawApiClient | None = None,
 ) -> Draw:
+    if db.scalar(select(ChampionshipGame.id).where(ChampionshipGame.match_id == match_id).limit(1)) is not None:
+        raise DrawPayloadError("Exclua os jogos registrados antes de realizar outro sorteio.")
     payload = build_draw_payload(db, match_id, request)
+    db.commit()
     response = (client or DrawApiClient()).draw_teams(payload)
+    db.scalar(select(Match.id).where(Match.id == match_id).with_for_update())
+    if db.scalar(select(ChampionshipGame.id).where(ChampionshipGame.match_id == match_id).limit(1)) is not None:
+        raise DrawPayloadError("Exclua os jogos registrados antes de realizar outro sorteio.")
     draw = Draw(
         match_id=match_id,
         request_params=request.model_dump(mode="json"),
@@ -43,6 +49,8 @@ def draw_match_teams(
         normalized_result=response.get("data", {}),
     )
     db.add(draw)
+    from app.services.rooms import mark_changed
+    mark_changed(db, match_id)
     db.commit()
     db.refresh(draw)
     return draw

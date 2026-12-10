@@ -1,5 +1,17 @@
 # Volley Draw - Analise Inicial
 
+## Análise — salas de campeonato (2026-12-10)
+
+Complemento aprovado: o código local da API confirma os campos obrigatórios dos objetos e a aceitação de campos adicionais; implementar Fernet com `ROOM_TOKEN_ENCRYPTION_KEY`, persistência antes da publicação e reenvio recuperável. A API fornece GET público para reconciliar falhas após PUT; criação com resposta perdida não permite recuperar token.
+
+- `app/models/match.py` contém encontro e presenças; `app/models/draw.py` armazena times no JSON do sorteio. Não há entidade de jogo, placar ou classificação.
+- `app/services/matches.py` mantém encontros e presenças; `app/services/draws.py` chama o sorteio e salva resultados; `app/services/sharing.py` gera texto WhatsApp. `app/routers/match_pages.py` e os templates `matches` formam o fluxo protegido por autenticação.
+- A interface usa Jinja2, HTMX e Tailwind; reutilizar cards, formulários, alertas e listas da tela atual. HTTPX e configuração da API de sorteio já existem.
+- `migrations/env.py` usa os metadados sem filtro para tabelas externas: autogeração pode propor remoções indevidas. Restringir a comparação de tabelas externas, preservando migrações explícitas existentes.
+- A documentação publicada não foi acessível na investigação inicial; os schemas foram posteriormente confirmados na cópia local do código da API e as regras complementares foram fornecidas pelo usuário.
+- Riscos: publicações concorrentes, confirmação HTTP perdida, indisponibilidade do Render, token persistido e novo sorteio com jogos existentes. Contrato remoto e política de chave são pré-requisitos para desenho definitivo.
+- Solução implementada: classificação calculada dos placares; snapshots pendentes e versões persistidos, lease com prazo e transações curtas. HTTP ocorre fora das transações. Após erro, republicação manual; GET concilia conflitos. Validar concorrência com PostgreSQL isolado.
+
 ## Analise da Solucao
 
 A solucao deve substituir a planilha por uma aplicacao web server-rendered, com foco em operacao rapida pelo celular. O MVP deve manter dados locais de jogadores, partidas e resultados, mas delegar o algoritmo de sorteio para a API publica existente.
