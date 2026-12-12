@@ -55,6 +55,11 @@ def standings(teams: list[str], games: list[ChampionshipGame]) -> list[dict]:
             row["wins" if scored > conceded else "losses"] += 1
             row["points"] += 3 if scored > conceded else 0
     result = sorted(rows.values(), key=lambda row: (-row["points"], -row["balance"], -row["scored"], row["name"].casefold(), row["name"]))
-    for position, row in enumerate(result, 1):
+    previous = None
+    for index, row in enumerate(result, 1):
+        criteria = (row["points"], row["balance"], row["scored"])
+        if criteria != previous:
+            position = index
+            previous = criteria
         row["position"] = position
     return result

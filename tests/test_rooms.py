@@ -186,3 +186,10 @@ def test_external_calls_do_not_hold_database_transactions(setup_room, monkeypatc
         save_game(db, match_id, "A", "B", 25, 20)
     rooms.publish_room(factory, match_id)
     rooms.close_room(factory, match_id)
+
+
+def test_snapshot_publishes_shared_positions(setup_room):
+    factory, match_id = setup_room
+    with factory() as db:
+        result = rooms.snapshot(db, match_id, 1)
+    assert [row["position"] for row in result["standings"]] == [1, 1]
