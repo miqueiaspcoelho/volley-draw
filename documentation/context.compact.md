@@ -162,3 +162,6 @@ Substituídas as setas por ícones SVG de pessoa, placar e histórico, preservan
 
 ## Issue 0018.2026 — Dimensões da tela inicial
 Tela inicial ocupa largura disponível e considera altura do cabeçalho, com composição compacta em celulares. pytest: 70 aprovados. Não validado visualmente em navegador; telas muito baixas ou zoom podem exigir rolagem para preservar conteúdo e acesso.
+
+## Issue 0019.2026 — Símbolo e favicon
+Redesenhada a bola do símbolo e do favicon com faixas curvas inspiradas na referência. pytest: 70 aprovados. Pendente conferir a aparência em navegador e no tamanho reduzido da aba. Imagens de referência permanecem não versionadas.
