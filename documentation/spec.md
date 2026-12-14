@@ -279,3 +279,6 @@ Consultar [especificação 0005](0005-player-cards.md); aguardando aprovação.
 
 ## Demanda em análise: organização de jogadores
 Consultar [especificação 0008](0008-player-page-organization.md); aguardando aprovação.
+
+## Demanda em análise: ordenação por média
+Consultar [especificação 0011](0011-player-overall-sorting.md); aguardando aprovação.

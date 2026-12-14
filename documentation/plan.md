@@ -312,3 +312,6 @@ Status: concluida em 2026-08-10.
 4. Atualizar especificação e contexto; rollback pelos arquivos alterados.
 
 Complemento: adicionar e testar filtro de status combinado com a busca na lista; preservar os cartões.
+
+## Ordenação de jogadores — plano
+Adicionar seletor e valor da média apresentada em `players/_list.html`; ordenar cartões por média crescente ou decrescente ou restaurar ordem inicial. Verificar filtros combinados, empates, interações e suíte pytest; atualizar especificação e contexto. Rollback pelo template e testes da demanda.

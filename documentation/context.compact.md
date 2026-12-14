@@ -127,3 +127,8 @@ A edição agora navega diretamente ao formulário aberto por âncora, evitando 
 
 ## Issue 0010.2026 — Rolagem ao alterar status
 A ação de ativar/desativar usa envio convencional e retorna ao cartão do jogador por âncora, evitando substituir o body via HTMX. Testes: 70 aprovados, incluindo redirecionamento e ambos os estados. Pendente validar a posição de rolagem no navegador.
+
+## Ordenação de jogadores
+Proposta: ordenar por nome, maior média ou menor média, combinando busca e status. Referência: `documentation/0011-player-overall-sorting.md`; aguarda aprovação.
+
+Ordenação e ajuste do ícone implementados; pytest: 70 aprovados; ordenação e filtros exercitados em JavaScript isolado. Pendente validação visual em navegador.

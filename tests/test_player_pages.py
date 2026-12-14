@@ -1,4 +1,4 @@
-from collections.abc import Generator
+﻿from collections.abc import Generator
 
 import pytest
 from fastapi.testclient import TestClient
@@ -150,6 +150,8 @@ def test_player_card_shows_skills_and_search(client: TestClient) -> None:
     )
     response = client.get("/jogadores")
     assert 'data-player-search' in response.text
+    assert 'data-player-sort' in response.text
+    assert 'data-player-overall="3.0"' in response.text
     assert 'data-player-name="João Joca"' in response.text
     assert all(label in response.text for label in ("Saque", "Recepção", "Levantamento", "Ataque", "Bloqueio"))
     assert 'href="/jogadores/1/editar#player-form"' in response.text

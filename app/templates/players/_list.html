@@ -14,13 +14,18 @@
         <select data-player-status class="h-11 rounded-lg border border-[#b8c6cc] bg-white px-3 font-normal focus:outline-none focus:ring-2 focus:ring-[#a34732]">
           <option value="all">Todos</option><option value="active">Ativos</option><option value="inactive">Inativos</option>
         </select>
+      </label>
+      <label class="grid gap-1 text-sm font-semibold text-slate-700">Ordenar por
+        <select data-player-sort class="h-11 rounded-lg border border-[#b8c6cc] bg-white px-3 font-normal focus:outline-none focus:ring-2 focus:ring-[#a34732]">
+          <option value="name">Nome</option><option value="descending">Maior m?dia</option><option value="ascending">Menor m?dia</option>
+        </select>
       </label></div>
     {% endif %}
   </div>
   {% if players %}
-    <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <div data-player-grid class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
       {% for player in players %}
-        <article id="player-{{ player.id }}" data-player-card data-player-status="{{ 'active' if player.active else 'inactive' }}" data-player-name="{{ player.name }} {{ player.nickname or '' }}" class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#cbd5df] bg-white shadow-sm {% if not player.active %}opacity-75{% endif %}">
+        <article id="player-{{ player.id }}" data-player-card data-player-overall="{{ '%.1f'|format(player.overall) }}" data-player-status="{{ 'active' if player.active else 'inactive' }}" data-player-name="{{ player.name }} {{ player.nickname or '' }}" class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#cbd5df] bg-white shadow-sm {% if not player.active %}opacity-75{% endif %}">
           <div class="bg-[#172b3a] px-5 py-4 text-white">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
@@ -62,6 +67,8 @@
       (() => {
         const search = document.querySelector('[data-player-search]');
         const status = document.querySelector('[data-player-status]');
+        const sort = document.querySelector('[data-player-sort]');
+        const grid = document.querySelector('[data-player-grid]');
         const cards = Array.from(document.querySelectorAll('[data-player-card]'));
         const empty = document.querySelector('[data-player-no-results]');
         const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -75,6 +82,15 @@
           });
           empty.hidden = visible > 0;
         };
+        const sortPlayers = () => {
+          const ordered = cards.map((card, index) => ({card, index}));
+          if (sort.value !== 'name') {
+            const direction = sort.value === 'ascending' ? 1 : -1;
+            ordered.sort((a, b) => direction * (Number(a.card.dataset.playerOverall) - Number(b.card.dataset.playerOverall)) || a.index - b.index);
+          }
+          ordered.forEach(({card}) => grid.appendChild(card));
+        };
+        sort.addEventListener('change', sortPlayers);
         search.addEventListener('input', filterPlayers);
         status.addEventListener('change', filterPlayers);
       })();

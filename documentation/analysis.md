@@ -238,3 +238,6 @@ Os templates em `app/templates` usam Tailwind via CDN, HTMX e classes de cores r
 `players/index.html` apresenta importação, formulário e lista nesta ordem; `_form.html` atende criação e edição e recebe `values`, `editing` e erros; `_list.html` contém cartões e busca. Ações usam HTMX com substituição do body. Painéis nativos podem organizar os fluxos sem dependências; atenção à abertura do painel correto após erros e edição, e ao estado vazio.
 
 Complemento: filtro Todos/Ativos/Inativos combinado com a busca. `_list.html` precisa expor o status aos filtros sem alterar a apresentação dos cartões; manter inicialização após substituição HTMX.
+
+## Ordenação de jogadores — análise
+A lista é carregada por nome em `app/services/players.py`; a média é calculada em `app/models/player.py` e exibida com uma casa decimal. Busca e status operam nos cartões no navegador em `players/_list.html`. Ordenação local mantém os contratos e combina com os filtros; desempate conserva a ordem original.
