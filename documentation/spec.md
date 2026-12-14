@@ -282,3 +282,6 @@ Consultar [especificação 0008](0008-player-page-organization.md); aguardando a
 
 ## Demanda em análise: ordenação por média
 Consultar [especificação 0011](0011-player-overall-sorting.md); aguardando aprovação.
+
+## Demanda em análise: favicon e modo escuro
+Consultar [especificação 0014](0014-favicon-dark-mode.md); aguardando aprovação.

@@ -39,3 +39,6 @@ def test_home_renders_base_page(client: TestClient) -> None:
 
     assert response.status_code == 200
     assert "Volley Draw" in response.text
+    assert 'rel="icon" type="image/svg+xml"' in response.text
+    assert 'data-theme-toggle' in response.text
+    assert 'volley-theme' in response.text

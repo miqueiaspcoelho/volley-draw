@@ -315,3 +315,9 @@ Complemento: adicionar e testar filtro de status combinado com a busca na lista;
 
 ## Ordenação de jogadores — plano
 Adicionar seletor e valor da média apresentada em `players/_list.html`; ordenar cartões por média crescente ou decrescente ou restaurar ordem inicial. Verificar filtros combinados, empates, interações e suíte pytest; atualizar especificação e contexto. Rollback pelo template e testes da demanda.
+
+## Favicon e modo escuro — plano
+1. Criar favicon local e disponibilizá-lo no template base.
+2. Implementar seleção persistente de tema e controle acessível nas telas, incluindo login.
+3. Adaptar superfícies, textos e estados dos templates para modo escuro preservando tema claro e fluxos.
+4. Testar preferência, favicon e contraste, executar pytest e verificar visualmente quando possível; atualizar especificação e contexto. Rollback pelos arquivos da demanda.

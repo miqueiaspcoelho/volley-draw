@@ -241,3 +241,6 @@ Complemento: filtro Todos/Ativos/Inativos combinado com a busca. `_list.html` pr
 
 ## Ordenação de jogadores — análise
 A lista é carregada por nome em `app/services/players.py`; a média é calculada em `app/models/player.py` e exibida com uma casa decimal. Busca e status operam nos cartões no navegador em `players/_list.html`. Ordenação local mantém os contratos e combina com os filtros; desempate conserva a ordem original.
+
+## Favicon e modo escuro — análise
+`base.html` usa Tailwind CDN e HTMX, sem favicon ou sistema de tema. Templates usam classes explícitas em numerosas telas e estados; modo escuro exige revisão transversal de texto, fundos, controles, alertas e SVGs. A aplicação não monta diretório estático atualmente. Alternativas incluem favicon embutido ou servir arquivo local; preferir solução simples compatível com deploy. Riscos: contraste em combinações semânticas, navegação HTMX e armazenamento indisponível.

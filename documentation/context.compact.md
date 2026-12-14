@@ -138,3 +138,8 @@ Corrigidos os rótulos Maior média e Menor média no template UTF-8; teste veri
 
 ## Issue 0013.2026 — Filtros e rolagem ao salvar
 Ordenação atualiza a grade em uma única operação com os mesmos cartões; filtro e ordenação combinados foram exercitados em JavaScript isolado, sem duplicação de elementos. Hipótese: a movimentação sucessiva dos cartões contribuía para a duplicação visual; não reproduzida em navegador. Cadastro e edição usam envio convencional, evitando substituição do body via HTMX após salvar. pytest: 70 aprovados. Pendente validação visual e de rolagem no navegador.
+
+## Favicon e modo escuro
+Proposta: favicon de vôlei, alternância acessível, preferência do sistema e escolha persistente, tema escuro nas telas e estados. Referência: `documentation/0014-favicon-dark-mode.md`; aguarda aprovação.
+
+Favicon e modo escuro implementados; 70 testes aprovados, lógica de preferência e combinações principais de contraste verificadas. Pendente inspeção visual das telas e estados em navegador.
