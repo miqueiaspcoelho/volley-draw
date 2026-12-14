@@ -150,3 +150,38 @@ def test_player_card_shows_skills_and_search(client: TestClient) -> None:
     assert '<polygon points=' in response.text
     assert all(f'>{initial}</text>' in response.text for initial in ("S", "R", "L", "A", "B"))
     assert all(f'>{label} ({initial})</dt>' in response.text for label, initial in (("Saque", "S"), ("Recep\u00e7\u00e3o", "R"), ("Levantamento", "L"), ("Ataque", "A"), ("Bloqueio", "B")))
+
+
+def test_player_panels_open_for_edit_and_validation_error(client: TestClient) -> None:
+    from html.parser import HTMLParser
+
+    class PanelParser(HTMLParser):
+        def __init__(self) -> None:
+            super().__init__()
+            self.panels: list[dict] = []
+
+        def handle_starttag(self, tag: str, attrs: list) -> None:
+            if tag == "details":
+                self.panels.append(dict(attrs))
+
+    def panels(response: object) -> list[dict]:
+        parser = PanelParser()
+        parser.feed(response.text)
+        return parser.panels
+
+    initial = panels(client.get("/jogadores"))
+    assert len(initial) == 2
+    assert all("open" not in panel for panel in initial)
+    invalid = client.post("/jogadores", data={"name": "Teste", "serving": "9"})
+    assert "open" in panels(invalid)[0]
+    csv_error = client.post("/jogadores/importar-csv", data={})
+    assert "open" in panels(csv_error)[1]
+
+
+def test_player_status_filter_has_both_statuses(client: TestClient) -> None:
+    for name, active in (("Ativo", "true"), ("Inativo", "false")):
+        client.post("/jogadores", data={"name": name, "serving": "1", "passing": "2", "setting": "3", "attacking": "4", "blocking": "5", "active": active})
+    html = client.get("/jogadores").text
+    assert 'data-player-status="active"' in html
+    assert 'data-player-status="inactive"' in html
+    assert 'value="all"' in html

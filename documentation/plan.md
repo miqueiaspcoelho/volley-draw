@@ -304,3 +304,11 @@ Status: concluida em 2026-08-10.
 2. Implementar filtro local compatível com recargas HTMX e estados vazios.
 3. Atualizar testes relevantes, executar pytest e conferir visualmente desktop e celular quando disponível.
 4. Atualizar especificação e contexto. Rollback pelos arquivos da demanda.
+
+## Organização da página de jogadores — plano
+1. Reorganizar `players/index.html`, reunindo a lista em seção e expondo cadastro e importação em painéis expansíveis independentes.
+2. Garantir abertura apropriada em edição e erros, ajustando contexto de rota apenas se necessário, sem modificar cartões.
+3. Atualizar testes de página, executar pytest e conferir desktop/celular e teclado quando possível.
+4. Atualizar especificação e contexto; rollback pelos arquivos alterados.
+
+Complemento: adicionar e testar filtro de status combinado com a busca na lista; preservar os cartões.

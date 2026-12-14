@@ -233,3 +233,8 @@ Os templates em `app/templates` usam Tailwind via CDN, HTMX e classes de cores r
 
 ## Cartões e busca de jogadores — análise
 `players/_list.html` contém tabela com cinco notas, média, status e ações HTMX; `players/index.html` inclui o fragmento, e `player_pages.py` carrega todos os jogadores. Notas variam de 0 a 5. Propõe-se radar SVG de cinco eixos e busca local para evitar dependências ou alterações de API; garantir valores em texto para acessibilidade. O exemplo externo não pôde ser acessado. Risco: eventos devem continuar funcionando após substituições HTMX do body.
+
+## Organização da página de jogadores — análise
+`players/index.html` apresenta importação, formulário e lista nesta ordem; `_form.html` atende criação e edição e recebe `values`, `editing` e erros; `_list.html` contém cartões e busca. Ações usam HTMX com substituição do body. Painéis nativos podem organizar os fluxos sem dependências; atenção à abertura do painel correto após erros e edição, e ao estado vazio.
+
+Complemento: filtro Todos/Ativos/Inativos combinado com a busca. `_list.html` precisa expor o status aos filtros sem alterar a apresentação dos cartões; manter inicialização após substituição HTMX.

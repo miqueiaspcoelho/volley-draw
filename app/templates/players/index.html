@@ -35,6 +35,14 @@
       <div class="rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm font-medium text-green-800">{{ success }}</div>
     {% endif %}
 
+    <div class="grid gap-3 sm:grid-cols-2">
+      <details class="rounded-lg border border-[#cbd5df] bg-white shadow-sm" {% if editing or (error and values) %}open{% endif %}>
+        <summary class="cursor-pointer rounded-lg px-4 py-3 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#a34732]">{{ "Editar jogador" if editing else "Novo jogador" }}</summary>
+        <div class="border-t border-slate-100 p-4">{% include "players/_form.html" %}</div>
+      </details>
+      <details class="rounded-lg border border-[#cbd5df] bg-white shadow-sm" {% if error and request.url.path == '/jogadores/importar-csv' %}open{% endif %}>
+        <summary class="cursor-pointer rounded-lg px-4 py-3 font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#a34732]">Importar CSV</summary>
+        <div class="border-t border-slate-100 p-4">
     <section class="overflow-hidden rounded-lg border border-[#cbd5df] bg-white shadow-sm">
       <div class="border-b border-[#f2f4f3] bg-[#f2f4f3]/35 px-4 py-3">
         <h2 class="text-base font-semibold text-slate-900">Importar CSV</h2>
@@ -49,8 +57,10 @@
       </form>
     </section>
 
-    <div class="space-y-5">
-      {% include "players/_form.html" %}
+        </div>
+      </details>
+    </div>
+    <div class="rounded-xl border border-[#cbd5df] bg-[#e8edf0]/50 p-4 sm:p-6">
       {% include "players/_list.html" %}
     </div>
   </section>

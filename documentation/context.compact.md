@@ -114,3 +114,10 @@ Adicionados os nomes das cinco habilidades junto aos respectivos eixos do gráfi
 
 ## Issue 0007.2026 — Legendas do gráfico
 Gráfico usa iniciais e recupera escala; nomes das habilidades mostram as iniciais ao lado dos valores. Testes: 68 aprovados. Validação visual em navegador pendente.
+
+## Organização da página de jogadores
+Elenco como conteúdo principal; cadastro e importação em painéis abertos por ação, com edição e erros visíveis. Preservar cartões. Referência: `documentation/0008-player-page-organization.md`. Próximo passo: aprovação.
+
+Complemento: filtro Todos/Ativos/Inativos combinado com busca; aguardando aprovação do conjunto.
+
+Implementado e testado: 70 testes aprovados. Pendente conferência interativa em navegador, inclusive filtro combinado e HTMX.

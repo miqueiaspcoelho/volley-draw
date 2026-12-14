@@ -6,16 +6,21 @@
       <p class="text-sm text-slate-600">Conheça as habilidades de cada jogador.</p>
     </div>
     {% if players %}
-      <label class="grid gap-1 text-sm font-semibold text-slate-700 sm:w-72">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-end"><label class="grid gap-1 text-sm font-semibold text-slate-700 sm:w-72">
         Buscar jogador
         <input type="search" data-player-search placeholder="Nome ou apelido" class="h-11 rounded-lg border border-[#b8c6cc] bg-white px-3 font-normal focus:outline-none focus:ring-2 focus:ring-[#a34732]">
       </label>
+      <label class="grid gap-1 text-sm font-semibold text-slate-700">Status
+        <select data-player-status class="h-11 rounded-lg border border-[#b8c6cc] bg-white px-3 font-normal focus:outline-none focus:ring-2 focus:ring-[#a34732]">
+          <option value="all">Todos</option><option value="active">Ativos</option><option value="inactive">Inativos</option>
+        </select>
+      </label></div>
     {% endif %}
   </div>
   {% if players %}
     <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
       {% for player in players %}
-        <article data-player-card data-player-name="{{ player.name }} {{ player.nickname or '' }}" class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#cbd5df] bg-white shadow-sm {% if not player.active %}opacity-75{% endif %}">
+        <article data-player-card data-player-status="{{ 'active' if player.active else 'inactive' }}" data-player-name="{{ player.name }} {{ player.nickname or '' }}" class="flex min-w-0 flex-col overflow-hidden rounded-xl border border-[#cbd5df] bg-white shadow-sm {% if not player.active %}opacity-75{% endif %}">
           <div class="bg-[#172b3a] px-5 py-4 text-white">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
@@ -52,23 +57,26 @@
         </article>
       {% endfor %}
     </div>
-    <p data-player-no-results hidden role="status" class="rounded-lg border border-[#cbd5df] bg-white p-5 text-sm text-slate-600">Nenhum jogador encontrado para essa busca.</p>
+    <p data-player-no-results hidden role="status" class="rounded-lg border border-[#cbd5df] bg-white p-5 text-sm text-slate-600">Nenhum jogador encontrado para os filtros selecionados.</p>
     <script>
       (() => {
         const search = document.querySelector('[data-player-search]');
+        const status = document.querySelector('[data-player-status]');
         const cards = Array.from(document.querySelectorAll('[data-player-card]'));
         const empty = document.querySelector('[data-player-no-results]');
         const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-        search.addEventListener('input', () => {
+        const filterPlayers = () => {
           const query = normalize(search.value.trim());
           let visible = 0;
           cards.forEach((card) => {
-            const match = normalize(card.dataset.playerName).includes(query);
+            const match = normalize(card.dataset.playerName).includes(query) && (status.value === 'all' || card.dataset.playerStatus === status.value);
             card.style.display = match ? '' : 'none';
             if (match) visible++;
           });
           empty.hidden = visible > 0;
-        });
+        };
+        search.addEventListener('input', filterPlayers);
+        status.addEventListener('change', filterPlayers);
       })();
     </script>
   {% else %}

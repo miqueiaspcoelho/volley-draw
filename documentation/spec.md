@@ -276,3 +276,6 @@ Consultar [especificação 0004](0004-visual-modernization.md). Proposta aguarda
 
 ## Demanda em análise: cartões e busca de jogadores
 Consultar [especificação 0005](0005-player-cards.md); aguardando aprovação.
+
+## Demanda em análise: organização de jogadores
+Consultar [especificação 0008](0008-player-page-organization.md); aguardando aprovação.
