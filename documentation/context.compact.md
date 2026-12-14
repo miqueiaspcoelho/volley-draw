@@ -159,3 +159,6 @@ Substituídas as setas por ícones SVG de pessoa, placar e histórico, preservan
 
 ## Ajuste visual do login
 Área principal considera a altura disponível após o controle de tema; conteúdo é compacto em telas pequenas e símbolo compartilhado foi redesenhado. pytest: 70 aprovados. Pendente conferir proporções e rolagem em dispositivos reais; alturas extremas ou zoom podem exigir rolagem para manter formulário acessível. Aguardando identificador da issue para commit.
+
+## Issue 0018.2026 — Dimensões da tela inicial
+Tela inicial ocupa largura disponível e considera altura do cabeçalho, com composição compacta em celulares. pytest: 70 aprovados. Não validado visualmente em navegador; telas muito baixas ou zoom podem exigir rolagem para preservar conteúdo e acesso.
