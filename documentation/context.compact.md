@@ -132,3 +132,6 @@ A ação de ativar/desativar usa envio convencional e retorna ao cartão do joga
 Proposta: ordenar por nome, maior média ou menor média, combinando busca e status. Referência: `documentation/0011-player-overall-sorting.md`; aguarda aprovação.
 
 Ordenação e ajuste do ícone implementados; pytest: 70 aprovados; ordenação e filtros exercitados em JavaScript isolado. Pendente validação visual em navegador.
+
+## Issue 0012.2026 — Acentos na ordenação
+Corrigidos os rótulos Maior média e Menor média no template UTF-8; teste verifica os textos renderizados. pytest: 70 aprovados. Conferência visual em navegador não realizada.
