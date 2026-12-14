@@ -103,3 +103,8 @@ Pendencia:
 Objetivo: identidade esportiva adulta e consistente em todas as telas. Proposta: azul-marinho, neutros claros e terracota; nível 2, sem mudanças funcionais. Referência: `documentation/0004-visual-modernization.md`; templates em `app/templates`. Próximo passo: aguardar aprovação explícita antes de implementar.
 
 Implementação visual aplicada; pytest: 67 aprovados. Pendente: conferência visual em desktop e celular e identificação da issue para commit.
+
+## Cartões e busca de jogadores
+Objetivo: lista em cartões esportivos com radar de cinco habilidades, notas numéricas visíveis e busca por nome/apelido. Referência: `documentation/0005-player-cards.md`. Próximo passo: aguardar aprovação explícita.
+
+Cartões e busca implementados; pytest: 68 aprovados. Pendentes: validação visual e interativa em navegador e identificação da issue para commit.

@@ -273,3 +273,6 @@ Criterios de aceitacao:
 
 ## Demanda em análise: modernização visual
 Consultar [especificação 0004](0004-visual-modernization.md). Proposta aguardando aprovação.
+
+## Demanda em análise: cartões e busca de jogadores
+Consultar [especificação 0005](0005-player-cards.md); aguardando aprovação.

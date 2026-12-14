@@ -230,3 +230,6 @@ Riscos:
 
 ## Modernização visual — análise resumida
 Os templates em `app/templates` usam Tailwind via CDN, HTMX e classes de cores repetidas. `base.html` concentra navegação e menu; telas e fragmentos próprios definem componentes. A paleta atual está em `colorsdefault.md`. A mudança atinge telas autenticadas e compartilhadas; preservar atributos, eventos, formulários e estados HTMX reduz o risco de regressão. Alternativa considerada: apenas trocar cores; descartada por não resolver hierarquia e consistência. Validação visual depende de ambiente e dados disponíveis.
+
+## Cartões e busca de jogadores — análise
+`players/_list.html` contém tabela com cinco notas, média, status e ações HTMX; `players/index.html` inclui o fragmento, e `player_pages.py` carrega todos os jogadores. Notas variam de 0 a 5. Propõe-se radar SVG de cinco eixos e busca local para evitar dependências ou alterações de API; garantir valores em texto para acessibilidade. O exemplo externo não pôde ser acessado. Risco: eventos devem continuar funcionando após substituições HTMX do body.

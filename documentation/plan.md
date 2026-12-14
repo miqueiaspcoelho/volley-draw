@@ -298,3 +298,9 @@ Status: concluida em 2026-08-10.
 2. Aplicar identidade visual consistente ao layout e aos componentes dos templates, preservando comportamento e responsividade.
 3. Verificar fluxos, acessibilidade básica e telas em desktop e celular; executar pytest.
 4. Atualizar especificação e contexto com resultados. Rollback: reverter os arquivos da demanda pelo Git, preservando alterações alheias.
+
+## Cartões e busca de jogadores — plano
+1. Atualizar `players/_list.html` com busca, cartões, radar SVG e notas em texto, preservando formulários e URLs.
+2. Implementar filtro local compatível com recargas HTMX e estados vazios.
+3. Atualizar testes relevantes, executar pytest e conferir visualmente desktop e celular quando disponível.
+4. Atualizar especificação e contexto. Rollback pelos arquivos da demanda.

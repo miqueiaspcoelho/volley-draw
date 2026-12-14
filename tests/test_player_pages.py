@@ -134,3 +134,17 @@ def test_players_page_imports_csv_file(client: TestClient) -> None:
     assert "2 jogador(es) importado(s)." in response.text
     assert "Alexandre" in response.text
     assert "Alice conv Higor" in response.text
+
+
+def test_player_card_shows_skills_and_search(client: TestClient) -> None:
+    client.post(
+        "/jogadores",
+        data={"name": "João", "nickname": "Joca", "serving": "5.0", "passing": "4.0", "setting": "3.0", "attacking": "2.0", "blocking": "1.0", "active": "true"},
+    )
+    response = client.get("/jogadores")
+    assert 'data-player-search' in response.text
+    assert 'data-player-name="João Joca"' in response.text
+    assert all(label in response.text for label in ("Saque", "Recepção", "Levantamento", "Ataque", "Bloqueio"))
+    assert 'href="/jogadores/1/editar"' in response.text
+    assert 'action="/jogadores/1/ativo"' in response.text
+    assert '<polygon points=' in response.text
