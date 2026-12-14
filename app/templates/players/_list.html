@@ -30,12 +30,13 @@
           <div class="flex flex-1 flex-col p-5">
             {% set skills = [("Saque", player.serving), ("Recepção", player.passing), ("Levantamento", player.setting), ("Ataque", player.attacking), ("Bloqueio", player.blocking)] %}
             {% set directions = [(0, -1), (0.9511, -0.3090), (0.5878, 0.8090), (-0.5878, 0.8090), (-0.9511, -0.3090)] %}
-            <svg class="mx-auto h-44 w-44" viewBox="0 0 200 200" aria-hidden="true">
+            <svg class="mx-auto h-44 w-44" viewBox="-45 -15 290 235" aria-hidden="true">
               {% for radius in [16, 32, 48, 64, 80] %}
                 <polygon points="{% for x, y in directions %}{{ 100 + x * radius }},{{ 100 + y * radius }} {% endfor %}" fill="none" stroke="#cbd5df" stroke-width="1" />
               {% endfor %}
               {% for x, y in directions %}<line x1="100" y1="100" x2="{{ 100 + x * 80 }}" y2="{{ 100 + y * 80 }}" stroke="#cbd5df" />{% endfor %}
               <polygon points="{% for label, value in skills %}{% set x, y = directions[loop.index0] %}{{ 100 + x * 16 * value|float }},{{ 100 + y * 16 * value|float }} {% endfor %}" fill="#a34732" fill-opacity="0.3" stroke="#a34732" stroke-width="2.5" stroke-linejoin="round" />
+              {% for label, x, y, anchor in [("Saque", 100, 10, "middle"), ("Recep??o", 183, 78, "start"), ("Levantamento", 153, 177, "start"), ("Ataque", 47, 177, "end"), ("Bloqueio", 17, 78, "end")] %}<text x="{{ x }}" y="{{ y }}" text-anchor="{{ anchor }}" fill="#334155" font-size="11" font-weight="600">{{ label }}</text>{% endfor %}
             </svg>
             <dl class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
               {% for label, value in skills %}<div class="flex justify-between gap-2 border-b border-slate-100 pb-1"><dt class="text-slate-600">{{ label }}</dt><dd class="font-bold tabular-nums text-slate-900">{{ value }}</dd></div>{% endfor %}
