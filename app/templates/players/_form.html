@@ -5,7 +5,7 @@
     <h2 class="text-base font-semibold text-slate-900">{{ "Editar jogador" if current else "Novo jogador" }}</h2>
     <p class="text-xs text-slate-600">Notas de 0 a 5 para compor a media geral.</p>
   </div>
-  <form class="grid gap-4 p-4" method="post" action="{{ action }}" hx-post="{{ action }}" hx-target="body">
+  <form class="grid gap-4 p-4" method="post" action="{{ action }}">
     <div class="grid gap-3 sm:grid-cols-2">
       <label class="grid gap-1 text-sm font-medium text-slate-800">
         Nome

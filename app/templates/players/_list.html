@@ -88,7 +88,7 @@
             const direction = sort.value === 'ascending' ? 1 : -1;
             ordered.sort((a, b) => direction * (Number(a.card.dataset.playerOverall) - Number(b.card.dataset.playerOverall)) || a.index - b.index);
           }
-          ordered.forEach(({card}) => grid.appendChild(card));
+          grid.replaceChildren(...ordered.map(({card}) => card));
         };
         sort.addEventListener('change', sortPlayers);
         search.addEventListener('input', filterPlayers);

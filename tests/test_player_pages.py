@@ -41,6 +41,7 @@ def test_players_page_renders_form_and_empty_list(client: TestClient) -> None:
 
     assert response.status_code == 200
     assert "Novo jogador" in response.text
+    assert 'hx-post="/jogadores"' not in response.text
     assert "Nenhum jogador cadastrado" in response.text
 
 

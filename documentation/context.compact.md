@@ -135,3 +135,6 @@ Ordenação e ajuste do ícone implementados; pytest: 70 aprovados; ordenação 
 
 ## Issue 0012.2026 — Acentos na ordenação
 Corrigidos os rótulos Maior média e Menor média no template UTF-8; teste verifica os textos renderizados. pytest: 70 aprovados. Conferência visual em navegador não realizada.
+
+## Issue 0013.2026 — Filtros e rolagem ao salvar
+Ordenação atualiza a grade em uma única operação com os mesmos cartões; filtro e ordenação combinados foram exercitados em JavaScript isolado, sem duplicação de elementos. Hipótese: a movimentação sucessiva dos cartões contribuía para a duplicação visual; não reproduzida em navegador. Cadastro e edição usam envio convencional, evitando substituição do body via HTMX após salvar. pytest: 70 aprovados. Pendente validação visual e de rolagem no navegador.
