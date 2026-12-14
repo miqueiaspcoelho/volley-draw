@@ -121,3 +121,6 @@ Elenco como conteúdo principal; cadastro e importação em painéis abertos por
 Complemento: filtro Todos/Ativos/Inativos combinado com busca; aguardando aprovação do conjunto.
 
 Implementado e testado: 70 testes aprovados. Pendente conferência interativa em navegador, inclusive filtro combinado e HTMX.
+
+## Issue 0009.2026 — Ações de jogadores
+A edição agora navega diretamente ao formulário aberto por âncora, evitando a substituição da página inteira pelo HTMX. Cadastro ocupa a largura disponível com ícone de adição; importação fica no canto superior com ícone e painel próprio. Testes: 70 aprovados. A posição de rolagem e a aparência ainda dependem de validação no navegador.

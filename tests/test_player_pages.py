@@ -145,7 +145,7 @@ def test_player_card_shows_skills_and_search(client: TestClient) -> None:
     assert 'data-player-search' in response.text
     assert 'data-player-name="João Joca"' in response.text
     assert all(label in response.text for label in ("Saque", "Recepção", "Levantamento", "Ataque", "Bloqueio"))
-    assert 'href="/jogadores/1/editar"' in response.text
+    assert 'href="/jogadores/1/editar#player-form"' in response.text
     assert 'action="/jogadores/1/ativo"' in response.text
     assert '<polygon points=' in response.text
     assert all(f'>{initial}</text>' in response.text for initial in ("S", "R", "L", "A", "B"))
@@ -173,9 +173,9 @@ def test_player_panels_open_for_edit_and_validation_error(client: TestClient) ->
     assert len(initial) == 2
     assert all("open" not in panel for panel in initial)
     invalid = client.post("/jogadores", data={"name": "Teste", "serving": "9"})
-    assert "open" in panels(invalid)[0]
+    assert "open" in panels(invalid)[1]
     csv_error = client.post("/jogadores/importar-csv", data={})
-    assert "open" in panels(csv_error)[1]
+    assert "open" in panels(csv_error)[0]
 
 
 def test_player_status_filter_has_both_statuses(client: TestClient) -> None:

@@ -47,7 +47,7 @@
               {% for label, value in skills %}<div class="flex justify-between gap-2 border-b border-slate-100 pb-1"><dt class="text-slate-600">{{ label }} ({{ label[0] }})</dt><dd class="font-bold tabular-nums text-slate-900">{{ value }}</dd></div>{% endfor %}
             </dl>
             <div class="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
-              <a class="inline-flex h-9 items-center rounded-lg bg-[#172b3a] px-4 text-sm font-semibold text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-[#a34732]" href="/jogadores/{{ player.id }}/editar" hx-get="/jogadores/{{ player.id }}/editar" hx-target="body">Editar</a>
+              <a class="inline-flex h-9 items-center rounded-lg bg-[#172b3a] px-4 text-sm font-semibold text-white hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-[#a34732]" href="/jogadores/{{ player.id }}/editar#player-form">Editar</a>
               <form method="post" action="/jogadores/{{ player.id }}/ativo" hx-post="/jogadores/{{ player.id }}/ativo" hx-target="body">
                 <input type="hidden" name="active" value="{{ 'false' if player.active else 'true' }}">
                 <button class="h-9 rounded-lg border border-[#b8c6cc] px-4 text-sm font-semibold text-slate-700 hover:bg-[#e8edf0] focus:outline-none focus:ring-2 focus:ring-[#a34732]" type="submit">{{ "Desativar" if player.active else "Ativar" }}</button>
