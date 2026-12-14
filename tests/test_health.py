@@ -42,3 +42,4 @@ def test_home_renders_base_page(client: TestClient) -> None:
     assert 'rel="icon" type="image/svg+xml"' in response.text
     assert 'data-theme-toggle' in response.text
     assert 'volley-theme' in response.text
+    assert 'html[data-theme="dark"] [data-match-list] a:hover { background-color: #3b5262; }' in response.text

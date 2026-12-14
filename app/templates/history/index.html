@@ -15,7 +15,7 @@
 
     <section class="rounded-lg border border-[#cbd5df] bg-white shadow-sm">
       {% if matches %}
-        <div class="divide-y divide-slate-100">
+        <div data-match-list class="divide-y divide-slate-100">
           {% for match in matches %}
             {% set latest_draw = latest_draws.get(match.id) %}
             <a class="flex items-center justify-between gap-3 px-4 py-3 hover:bg-slate-50" href="/historico/{{ match.id }}">

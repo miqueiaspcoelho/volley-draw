@@ -36,7 +36,7 @@
         <h2 class="text-base font-semibold">Lista</h2>
       </div>
       {% if matches %}
-        <div class="divide-y divide-slate-100">
+        <div data-match-list class="divide-y divide-slate-100">
           {% for match in matches %}
             <a class="block px-4 py-3 hover:bg-slate-50" href="/partidas/{{ match.id }}">
               <div class="font-medium">Partida #{{ match.id }}</div>

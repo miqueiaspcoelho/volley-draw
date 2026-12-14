@@ -143,3 +143,6 @@ Ordenação atualiza a grade em uma única operação com os mesmos cartões; fi
 Proposta: favicon de vôlei, alternância acessível, preferência do sistema e escolha persistente, tema escuro nas telas e estados. Referência: `documentation/0014-favicon-dark-mode.md`; aguarda aprovação.
 
 Favicon e modo escuro implementados; 70 testes aprovados, lógica de preferência e combinações principais de contraste verificadas. Pendente inspeção visual das telas e estados em navegador.
+
+## Issue 0015.2026 — Contraste nas partidas
+As listas de partidas e hist?rico usam fundo escuro ao passar o mouse no tema escuro. Contraste calculado: 7,31:1 para texto principal e 5,45:1 para texto secundário. pytest: 70 aprovados. Pendente conferência visual em navegador.
