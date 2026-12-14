@@ -10,29 +10,29 @@
     </div>
 
     {% if error %}
-      <div class="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{{ error }}</div>
+      <div class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800">{{ error }}</div>
     {% endif %}
 
-    <section class="rounded border border-[#affbff] bg-white p-4 shadow-sm">
+    <section class="rounded-lg border border-[#cbd5df] bg-white p-4 shadow-sm">
       <h2 class="mb-3 text-base font-semibold">Nova partida</h2>
       <form class="grid gap-3 sm:grid-cols-[1fr_2fr_auto]" method="post" action="/partidas" hx-post="/partidas" hx-target="body">
         <label class="grid gap-1 text-sm font-medium">
           Data e hora
-          <input class="h-10 rounded border border-[#febf97] px-3 font-normal focus:outline-none focus:ring-2 focus:ring-[#fe6960]" name="scheduled_at" type="datetime-local" required>
+          <input class="h-10 rounded-lg border border-[#b8c6cc] px-3 font-normal focus:outline-none focus:ring-2 focus:ring-[#a34732]" name="scheduled_at" type="datetime-local" required>
         </label>
         <label class="grid gap-1 text-sm font-medium">
           Observacao
-          <input class="h-10 rounded border border-[#febf97] px-3 font-normal focus:outline-none focus:ring-2 focus:ring-[#fe6960]" name="notes" maxlength="1000">
+          <input class="h-10 rounded-lg border border-[#b8c6cc] px-3 font-normal focus:outline-none focus:ring-2 focus:ring-[#a34732]" name="notes" maxlength="1000">
         </label>
         <label class="grid gap-1 text-sm font-medium">Modo
-          <select name="mode" class="h-10 rounded border border-[#febf97] px-3 font-normal"><option value="casual">Casual</option><option value="championship">Campeonato</option></select>
+          <select name="mode" class="h-10 rounded-lg border border-[#b8c6cc] px-3 font-normal"><option value="casual">Casual</option><option value="championship">Campeonato</option></select>
         </label>
-        <button class="mt-0 h-10 self-end rounded bg-[#fe6960] px-4 text-sm font-medium text-white transition hover:bg-[#e85e56]" type="submit">Criar</button>
+        <button class="mt-0 h-10 self-end rounded-lg bg-[#a34732] px-4 text-sm font-medium text-white transition hover:bg-[#833725]" type="submit">Criar</button>
       </form>
     </section>
 
-    <section class="overflow-hidden rounded border border-[#affbff] bg-white shadow-sm">
-      <div class="border-b border-[#d2fdfe] bg-[#fefac2]/60 px-4 py-3">
+    <section class="overflow-hidden rounded-lg border border-[#cbd5df] bg-white shadow-sm">
+      <div class="border-b border-[#f2f4f3] bg-[#e8edf0]/60 px-4 py-3">
         <h2 class="text-base font-semibold">Lista</h2>
       </div>
       {% if matches %}

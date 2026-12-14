@@ -98,3 +98,8 @@ Pendencia:
 
 - Testes passaram: `pytest tests/test_matches.py` e `pytest`.
 - Validacao manual na tela de partida ainda nao executada.
+
+## Modernização visual
+Objetivo: identidade esportiva adulta e consistente em todas as telas. Proposta: azul-marinho, neutros claros e terracota; nível 2, sem mudanças funcionais. Referência: `documentation/0004-visual-modernization.md`; templates em `app/templates`. Próximo passo: aguardar aprovação explícita antes de implementar.
+
+Implementação visual aplicada; pytest: 67 aprovados. Pendente: conferência visual em desktop e celular e identificação da issue para commit.

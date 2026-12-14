@@ -7,15 +7,15 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/htmx.org@2.0.4"></script>
   </head>
-  <body class="bg-[#d2fdfe] text-slate-950">
+  <body class="bg-[#f2f4f3] text-[#172b3a] antialiased">
     {% set current_path = request.url.path if request is defined else "" %}
     {% set show_navigation = current_path != "/login" %}
     {% if show_navigation %}
-      <header class="sticky top-0 z-30 border-b border-[#affbff]/70 bg-white/85 backdrop-blur">
+      <header class="sticky top-0 z-30 border-b border-[#cbd5df]/70 bg-[#172b3a]/95 text-white backdrop-blur">
         <div class="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a class="text-base font-semibold text-slate-950" href="/">{{ app_name }}</a>
+          <a class="text-lg font-bold tracking-tight text-white" href="/">{{ app_name }}</a>
           <button
-            class="inline-flex h-10 w-10 items-center justify-center rounded border border-[#febf97] bg-[#fefac2] text-slate-950 shadow-sm transition hover:bg-[#febf97] focus:outline-none focus:ring-2 focus:ring-[#fe6960]"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[#b8c6cc] bg-[#e8edf0] text-slate-950 shadow-sm transition hover:bg-[#b8c6cc] focus:outline-none focus:ring-2 focus:ring-[#a34732]"
             type="button"
             aria-label="Abrir menu"
             aria-controls="site-menu"
@@ -35,14 +35,14 @@
       <div class="fixed inset-0 z-40 hidden bg-slate-950/30 backdrop-blur-sm" data-menu-overlay></div>
       <aside
         id="site-menu"
-        class="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[86vw] -translate-x-full flex-col border-r border-[#affbff] bg-white shadow-xl transition-transform duration-200 ease-out"
+        class="fixed inset-y-0 left-0 z-50 flex w-72 max-w-[86vw] -translate-x-full flex-col border-r border-[#cbd5df] bg-white shadow-xl transition-transform duration-200 ease-out"
         aria-hidden="true"
         data-menu-panel
       >
-        <div class="flex h-14 items-center justify-between border-b border-[#d2fdfe] px-4">
+        <div class="flex h-14 items-center justify-between border-b border-[#f2f4f3] px-4">
           <a class="font-semibold text-slate-950" href="/">{{ app_name }}</a>
           <button
-            class="inline-flex h-9 w-9 items-center justify-center rounded border border-[#febf97] bg-[#fefac2] text-xl leading-none transition hover:bg-[#febf97] focus:outline-none focus:ring-2 focus:ring-[#fe6960]"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#b8c6cc] bg-[#e8edf0] text-xl leading-none transition hover:bg-[#b8c6cc] focus:outline-none focus:ring-2 focus:ring-[#a34732]"
             type="button"
             aria-label="Fechar menu"
             data-menu-close
@@ -51,18 +51,18 @@
           </button>
         </div>
         <nav class="grid gap-2 p-4 text-sm font-medium">
-          <a class="rounded px-3 py-2 transition {{ 'bg-[#affbff] text-slate-950' if current_path == '/' else 'hover:bg-[#d2fdfe]' }}" href="/">Inicio</a>
-          <a class="rounded px-3 py-2 transition {{ 'bg-[#affbff] text-slate-950' if current_path.startswith('/jogadores') else 'hover:bg-[#d2fdfe]' }}" href="/jogadores">Jogadores</a>
-          <a class="rounded px-3 py-2 transition {{ 'bg-[#affbff] text-slate-950' if current_path.startswith('/partidas') else 'hover:bg-[#d2fdfe]' }}" href="/partidas">Partidas</a>
-          <a class="rounded px-3 py-2 transition {{ 'bg-[#affbff] text-slate-950' if current_path.startswith('/historico') else 'hover:bg-[#d2fdfe]' }}" href="/historico">Historico</a>
+          <a class="rounded-lg px-3 py-2 transition {{ 'bg-[#cbd5df] text-slate-950' if current_path == '/' else 'hover:bg-[#f2f4f3]' }}" href="/">Inicio</a>
+          <a class="rounded-lg px-3 py-2 transition {{ 'bg-[#cbd5df] text-slate-950' if current_path.startswith('/jogadores') else 'hover:bg-[#f2f4f3]' }}" href="/jogadores">Jogadores</a>
+          <a class="rounded-lg px-3 py-2 transition {{ 'bg-[#cbd5df] text-slate-950' if current_path.startswith('/partidas') else 'hover:bg-[#f2f4f3]' }}" href="/partidas">Partidas</a>
+          <a class="rounded-lg px-3 py-2 transition {{ 'bg-[#cbd5df] text-slate-950' if current_path.startswith('/historico') else 'hover:bg-[#f2f4f3]' }}" href="/historico">Historico</a>
         </nav>
-        <form class="mt-auto border-t border-[#d2fdfe] p-4" method="post" action="/logout">
-          <button class="h-10 w-full rounded bg-[#fe6960] px-4 text-sm font-semibold text-white transition hover:bg-[#e85e56] focus:outline-none focus:ring-2 focus:ring-[#febf97]" type="submit">Sair</button>
+        <form class="mt-auto border-t border-[#f2f4f3] p-4" method="post" action="/logout">
+          <button class="h-10 w-full rounded-lg bg-[#a34732] px-4 text-sm font-semibold text-white transition hover:bg-[#833725] focus:outline-none focus:ring-2 focus:ring-[#b8c6cc]" type="submit">Sair</button>
         </form>
       </aside>
     {% endif %}
 
-    <main class="mx-auto min-h-screen w-full max-w-6xl px-4 py-5 sm:px-6 {{ 'pt-6' if show_navigation else '' }}" data-page-content>
+    <main class="mx-auto min-h-screen w-full max-w-6xl px-4 py-8 sm:px-6 {{ 'pt-6' if show_navigation else '' }}" data-page-content>
       {% block content %}{% endblock %}
     </main>
     {% if show_navigation %}

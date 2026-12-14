@@ -227,3 +227,6 @@ Riscos:
 
 - Jogadores inativos previamente presentes podem ficar ocultos na tela; por isso a acao de desmarcar todos limpa todas as presencas da partida.
 - A acao nao altera sorteios ja salvos, apenas a lista atual de presencas.
+
+## Modernização visual — análise resumida
+Os templates em `app/templates` usam Tailwind via CDN, HTMX e classes de cores repetidas. `base.html` concentra navegação e menu; telas e fragmentos próprios definem componentes. A paleta atual está em `colorsdefault.md`. A mudança atinge telas autenticadas e compartilhadas; preservar atributos, eventos, formulários e estados HTMX reduz o risco de regressão. Alternativa considerada: apenas trocar cores; descartada por não resolver hierarquia e consistência. Validação visual depende de ambiente e dados disponíveis.

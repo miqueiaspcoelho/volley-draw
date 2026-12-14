@@ -270,3 +270,6 @@ Criterios de aceitacao:
 - Apos desmarcar todos, o contador de presentes volta para zero.
 - Jogadores inativos nao sao marcados em massa.
 - Em partida ja sorteada, o botao nao aparece e o endpoint nao altera presencas.
+
+## Demanda em análise: modernização visual
+Consultar [especificação 0004](0004-visual-modernization.md). Proposta aguardando aprovação.

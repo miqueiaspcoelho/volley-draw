@@ -5,24 +5,24 @@
     {% include 'matches/_championship.html' %}
   {% endif %}
   <section class="space-y-5">
-    <div class="rounded border border-[#affbff] bg-white px-4 py-4 shadow-sm sm:flex sm:items-center sm:justify-between sm:gap-4">
+    <div class="rounded-lg border border-[#cbd5df] bg-white px-4 py-4 shadow-sm sm:flex sm:items-center sm:justify-between sm:gap-4">
       <div>
         <h1 class="text-2xl font-semibold">Partida #{{ match.id }}</h1>
         <p class="mt-1 text-sm text-slate-600">{{ match.scheduled_at.strftime('%d/%m/%Y %H:%M') }}{% if match.notes %} - {{ match.notes }}{% endif %}</p>
         <div class="mt-3 flex flex-wrap gap-2 text-xs font-semibold">
-          <span class="rounded bg-[#d2fdfe] px-2.5 py-1 text-slate-700">{{ present_ids|length }} presentes</span>
-          <span class="rounded bg-[#fefac2] px-2.5 py-1 text-slate-700">{{ suggested_players_per_team }} por time</span>
+          <span class="rounded-lg bg-[#f2f4f3] px-2.5 py-1 text-slate-700">{{ present_ids|length }} presentes</span>
+          <span class="rounded-lg bg-[#e8edf0] px-2.5 py-1 text-slate-700">{{ suggested_players_per_team }} por time</span>
         </div>
       </div>
-      <a class="mt-4 inline-flex h-10 items-center justify-center rounded border border-[#febf97] bg-[#fefac2] px-4 text-sm font-medium transition hover:bg-[#febf97] sm:mt-0" href="/partidas">Voltar</a>
+      <a class="mt-4 inline-flex h-10 items-center justify-center rounded-lg border border-[#b8c6cc] bg-[#e8edf0] px-4 text-sm font-medium transition hover:bg-[#b8c6cc] sm:mt-0" href="/partidas">Voltar</a>
     </div>
 
     {% if error %}
-      <div class="rounded border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">{{ error }}</div>
+      <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-800">{{ error }}</div>
     {% endif %}
 
-    <section class="overflow-hidden rounded border border-[#affbff] bg-white shadow-sm">
-      <div class="border-b border-[#d2fdfe] bg-[#fefac2]/60 px-4 py-3">
+    <section class="overflow-hidden rounded-lg border border-[#cbd5df] bg-white shadow-sm">
+      <div class="border-b border-[#f2f4f3] bg-[#e8edf0]/60 px-4 py-3">
         <h2 class="text-base font-semibold">Sorteio</h2>
       </div>
       <div class="p-4">
@@ -30,40 +30,40 @@
         <div class="grid gap-3 sm:grid-cols-[140px_140px_auto]">
           <label class="grid gap-1 text-sm font-medium">
             Por time
-            <input class="h-11 rounded border border-[#febf97] bg-white px-3 font-normal shadow-sm focus:outline-none focus:ring-2 focus:ring-[#fe6960]" name="players_per_team" type="number" min="1" value="{{ suggested_players_per_team }}" required>
+            <input class="h-11 rounded-lg border border-[#b8c6cc] bg-white px-3 font-normal shadow-sm focus:outline-none focus:ring-2 focus:ring-[#a34732]" name="players_per_team" type="number" min="1" value="{{ suggested_players_per_team }}" required>
           </label>
           <label class="grid gap-1 text-sm font-medium">
             Range
-            <input class="h-11 rounded border border-[#febf97] bg-white px-3 font-normal shadow-sm focus:outline-none focus:ring-2 focus:ring-[#fe6960]" name="range" type="number" min="0" value="2" required>
+            <input class="h-11 rounded-lg border border-[#b8c6cc] bg-white px-3 font-normal shadow-sm focus:outline-none focus:ring-2 focus:ring-[#a34732]" name="range" type="number" min="0" value="2" required>
           </label>
-          <button class="h-11 w-full self-end rounded bg-[#fe6960] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#e85e56] focus:outline-none focus:ring-2 focus:ring-[#febf97] sm:w-auto" type="submit">Sortear</button>
+          <button class="h-11 w-full self-end rounded-lg bg-[#a34732] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#833725] focus:outline-none focus:ring-2 focus:ring-[#b8c6cc] sm:w-auto" type="submit">Sortear</button>
         </div>
 
-        <details class="overflow-hidden rounded border border-[#affbff] bg-[#d2fdfe]/30">
-          <summary class="cursor-pointer bg-white/70 px-4 py-3 text-sm font-semibold transition hover:bg-[#fefac2]/70">
+        <details class="overflow-hidden rounded-lg border border-[#cbd5df] bg-[#f2f4f3]/30">
+          <summary class="cursor-pointer bg-white/70 px-4 py-3 text-sm font-semibold transition hover:bg-[#e8edf0]/70">
             Criterios avancados
             <span class="font-normal text-slate-600">(opcional)</span>
           </summary>
-          <div class="space-y-3 border-t border-[#affbff] p-4">
+          <div class="space-y-3 border-t border-[#cbd5df] p-4">
             <p class="text-sm text-slate-600">
               Defina jogadores para manter juntos ou separar. Campos vazios serao ignorados.
             </p>
             {% if present_players %}
               <div class="grid gap-3" data-advanced-criteria data-present-count="{{ present_players|length }}">
                 {% for team_number in range(1, present_players|length + 1) %}
-                  <div class="rounded border border-[#affbff] bg-white p-3 shadow-sm" data-criteria-team="{{ team_number }}">
+                  <div class="rounded-lg border border-[#cbd5df] bg-white p-3 shadow-sm" data-criteria-team="{{ team_number }}">
                     <div class="mb-3 flex items-center justify-between gap-3">
                       <div class="text-sm font-semibold">Time {{ team_number }}</div>
-                      <span class="rounded bg-[#d2fdfe] px-2 py-1 text-xs font-semibold text-slate-600">criterios</span>
+                      <span class="rounded-lg bg-[#f2f4f3] px-2 py-1 text-xs font-semibold text-slate-600">criterios</span>
                     </div>
                     <div class="grid gap-3 sm:grid-cols-2">
                       <fieldset class="grid gap-2 text-sm font-medium">
                         <legend>Manter juntos</legend>
-                        <div class="flex max-h-48 flex-wrap gap-2 overflow-y-auto rounded border border-[#febf97] bg-white p-2 font-normal focus-within:ring-2 focus-within:ring-[#fe6960]">
+                        <div class="flex max-h-48 flex-wrap gap-2 overflow-y-auto rounded-lg border border-[#b8c6cc] bg-white p-2 font-normal focus-within:ring-2 focus-within:ring-[#a34732]">
                           {% for player in present_players %}
                             <label class="cursor-pointer">
                               <input class="peer sr-only" type="checkbox" name="force_together_{{ team_number }}" value="{{ player.name }}">
-                              <span class="block rounded border border-[#d2fdfe] bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-[#febf97] hover:bg-[#fefac2] peer-checked:border-[#fe6960] peer-checked:bg-[#fe6960] peer-checked:text-white">{{ player.name }}</span>
+                              <span class="block rounded-lg border border-[#f2f4f3] bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-[#b8c6cc] hover:bg-[#e8edf0] peer-checked:border-[#a34732] peer-checked:bg-[#a34732] peer-checked:text-white">{{ player.name }}</span>
                             </label>
                           {% endfor %}
                         </div>
@@ -71,11 +71,11 @@
                       </fieldset>
                       <fieldset class="grid gap-2 text-sm font-medium">
                         <legend>Separar</legend>
-                        <div class="flex max-h-48 flex-wrap gap-2 overflow-y-auto rounded border border-[#febf97] bg-white p-2 font-normal focus-within:ring-2 focus-within:ring-[#fe6960]">
+                        <div class="flex max-h-48 flex-wrap gap-2 overflow-y-auto rounded-lg border border-[#b8c6cc] bg-white p-2 font-normal focus-within:ring-2 focus-within:ring-[#a34732]">
                           {% for player in present_players %}
                             <label class="cursor-pointer">
                               <input class="peer sr-only" type="checkbox" name="force_apart_{{ team_number }}" value="{{ player.name }}">
-                              <span class="block rounded border border-[#d2fdfe] bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-[#febf97] hover:bg-[#fefac2] peer-checked:border-[#fe6960] peer-checked:bg-[#fe6960] peer-checked:text-white">{{ player.name }}</span>
+                              <span class="block rounded-lg border border-[#f2f4f3] bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-[#b8c6cc] hover:bg-[#e8edf0] peer-checked:border-[#a34732] peer-checked:bg-[#a34732] peer-checked:text-white">{{ player.name }}</span>
                             </label>
                           {% endfor %}
                         </div>
@@ -95,22 +95,22 @@
     </section>
 
     {% if latest_draw %}
-      <section class="overflow-hidden rounded border border-[#affbff] bg-white shadow-sm">
-        <div class="border-b border-[#d2fdfe] bg-[#fefac2]/60 px-4 py-3">
+      <section class="overflow-hidden rounded-lg border border-[#cbd5df] bg-white shadow-sm">
+        <div class="border-b border-[#f2f4f3] bg-[#e8edf0]/60 px-4 py-3">
           <h2 class="text-base font-semibold">Resultado</h2>
         </div>
         <div class="grid gap-4 p-4 sm:grid-cols-2">
           {% for team in latest_draw.normalized_result.get('teams', []) %}
-            <div class="rounded border border-[#affbff] bg-white p-3 shadow-sm">
-              <div class="mb-3 flex items-center justify-between gap-3 border-b border-[#d2fdfe] pb-2">
+            <div class="rounded-lg border border-[#cbd5df] bg-white p-3 shadow-sm">
+              <div class="mb-3 flex items-center justify-between gap-3 border-b border-[#f2f4f3] pb-2">
                 <div class="font-semibold">{{ team.get('team_name', 'Time') }}</div>
                 {% if team.get('average_overall') is not none %}
-                  <span class="rounded bg-[#d2fdfe] px-2 py-1 text-xs font-semibold text-slate-600">{{ team.get('total_overall') }}</span>
+                  <span class="rounded-lg bg-[#f2f4f3] px-2 py-1 text-xs font-semibold text-slate-600">{{ team.get('total_overall') }}</span>
                 {% endif %}
               </div>
               <ul class="space-y-1 text-sm">
                 {% for player in team.get('players', []) %}
-                  <li class="flex items-center justify-between gap-3 rounded bg-slate-50 px-2 py-1.5">
+                  <li class="flex items-center justify-between gap-3 rounded-lg bg-slate-50 px-2 py-1.5">
                     <span>{{ player.get('name') }}</span>
                     {% if player.get('overall') is not none %}<span class="text-xs font-semibold text-slate-500">{{ player.get('overall') }}</span>{% endif %}
                   </li>
@@ -120,57 +120,57 @@
           {% endfor %}
         </div>
         {% if latest_draw.normalized_result.get('leftovers') %}
-          <div class="border-t border-[#d2fdfe] px-4 py-3 text-sm text-slate-600">
+          <div class="border-t border-[#f2f4f3] px-4 py-3 text-sm text-slate-600">
             Sobras: {{ latest_draw.normalized_result.get('leftovers')|join(', ') }}
           </div>
         {% endif %}
       </section>
 
       {% if share_text %}
-        <section class="overflow-hidden rounded border border-[#affbff] bg-white shadow-sm">
-          <div class="flex items-center justify-between gap-3 border-b border-[#d2fdfe] bg-[#fefac2]/60 px-4 py-3">
+        <section class="overflow-hidden rounded-lg border border-[#cbd5df] bg-white shadow-sm">
+          <div class="flex items-center justify-between gap-3 border-b border-[#f2f4f3] bg-[#e8edf0]/60 px-4 py-3">
             <h2 class="text-base font-semibold">WhatsApp</h2>
-            <button class="h-9 rounded bg-[#fe6960] px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#e85e56] focus:outline-none focus:ring-2 focus:ring-[#febf97]" type="button" onclick="navigator.clipboard.writeText(document.getElementById('share-text').value)">Copiar</button>
+            <button class="h-9 rounded-lg bg-[#a34732] px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#833725] focus:outline-none focus:ring-2 focus:ring-[#b8c6cc]" type="button" onclick="navigator.clipboard.writeText(document.getElementById('share-text').value)">Copiar</button>
           </div>
           <div class="p-4">
-            <textarea id="share-text" class="min-h-64 w-full rounded border border-[#febf97] bg-slate-50 p-3 font-mono text-sm shadow-inner focus:outline-none focus:ring-2 focus:ring-[#fe6960]" readonly>{{ share_text }}</textarea>
+            <textarea id="share-text" class="min-h-64 w-full rounded-lg border border-[#b8c6cc] bg-slate-50 p-3 font-mono text-sm shadow-inner focus:outline-none focus:ring-2 focus:ring-[#a34732]" readonly>{{ share_text }}</textarea>
           </div>
         </section>
       {% endif %}
     {% endif %}
 
-    <section class="overflow-hidden rounded border border-[#affbff] bg-white shadow-sm">
-      <div class="flex items-center justify-between gap-3 border-b border-[#d2fdfe] bg-[#fefac2]/60 px-4 py-3">
+    <section class="overflow-hidden rounded-lg border border-[#cbd5df] bg-white shadow-sm">
+      <div class="flex items-center justify-between gap-3 border-b border-[#f2f4f3] bg-[#e8edf0]/60 px-4 py-3">
         <h2 class="text-base font-semibold">Presentes ({{ present_ids|length }})</h2>
         <div class="flex items-center gap-2">
           {% if active_players and not latest_draw %}
             <form method="post" action="/partidas/{{ match.id }}/presencas/todos" hx-post="/partidas/{{ match.id }}/presencas/todos" hx-target="body">
               <input type="hidden" name="present" value="{{ 'false' if all_active_present else 'true' }}">
-              <button class="h-8 rounded border border-[#febf97] bg-white px-3 text-xs font-semibold text-slate-700 transition hover:bg-[#fefac2] focus:outline-none focus:ring-2 focus:ring-[#febf97]" type="submit">{{ "Desmarcar todos" if all_active_present else "Marcar todos" }}</button>
+              <button class="h-8 rounded-lg border border-[#b8c6cc] bg-white px-3 text-xs font-semibold text-slate-700 transition hover:bg-[#e8edf0] focus:outline-none focus:ring-2 focus:ring-[#b8c6cc]" type="submit">{{ "Desmarcar todos" if all_active_present else "Marcar todos" }}</button>
             </form>
           {% endif %}
-          <span class="rounded bg-white px-2 py-1 text-xs font-semibold text-slate-600">{{ active_players|length }} ativos</span>
+          <span class="rounded-lg bg-white px-2 py-1 text-xs font-semibold text-slate-600">{{ active_players|length }} ativos</span>
         </div>
       </div>
       {% if active_players %}
-        <div class="border-b border-[#d2fdfe] bg-white px-4 py-3">
+        <div class="border-b border-[#f2f4f3] bg-white px-4 py-3">
           <label class="grid gap-1 text-sm font-medium text-slate-800">
             Buscar jogador
-            <input id="attendance-filter" class="h-10 rounded border border-[#febf97] bg-white px-3 font-normal shadow-sm focus:outline-none focus:ring-2 focus:ring-[#fe6960]" type="search" placeholder="Digite o nome" autocomplete="off">
+            <input id="attendance-filter" class="h-10 rounded-lg border border-[#b8c6cc] bg-white px-3 font-normal shadow-sm focus:outline-none focus:ring-2 focus:ring-[#a34732]" type="search" placeholder="Digite o nome" autocomplete="off">
           </label>
         </div>
         <div class="divide-y divide-slate-100" data-attendance-list>
           {% for player in active_players %}
             {% set present = player.id in present_ids %}
-            <div class="flex flex-col gap-3 px-4 py-3 transition hover:bg-[#d2fdfe]/30 sm:flex-row sm:items-center sm:justify-between" data-attendance-player data-attendance-player-id="{{ player.id }}" data-filter-text="{{ player.name }}">
+            <div class="flex flex-col gap-3 px-4 py-3 transition hover:bg-[#f2f4f3]/30 sm:flex-row sm:items-center sm:justify-between" data-attendance-player data-attendance-player-id="{{ player.id }}" data-filter-text="{{ player.name }}">
               <div class="min-w-0">
                 <div class="font-medium">{{ player.name }}</div>
-                <div class="mt-1 inline-flex rounded bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Media {{ "%.1f"|format(player.overall) }}</div>
+                <div class="mt-1 inline-flex rounded-lg bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">Media {{ "%.1f"|format(player.overall) }}</div>
               </div>
               <form class="w-full sm:w-auto" method="post" action="/partidas/{{ match.id }}/presencas" hx-post="/partidas/{{ match.id }}/presencas" hx-target="body" data-attendance-form>
                 <input type="hidden" name="player_id" value="{{ player.id }}">
                 <input type="hidden" name="present" value="{{ 'false' if present else 'true' }}">
-                <button class="h-9 w-full rounded {{ 'bg-[#fe6960] text-white shadow-sm' if present else 'border border-[#febf97] bg-white hover:bg-[#fefac2]' }} px-3 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-[#febf97] sm:w-auto" type="submit">{{ "Presente" if present else "Marcar" }}</button>
+                <button class="h-9 w-full rounded {{ 'bg-[#a34732] text-white shadow-sm' if present else 'border border-[#b8c6cc] bg-white hover:bg-[#e8edf0]' }} px-3 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-[#b8c6cc] sm:w-auto" type="submit">{{ "Presente" if present else "Marcar" }}</button>
               </form>
             </div>
           {% endfor %}

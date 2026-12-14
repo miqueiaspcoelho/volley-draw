@@ -292,3 +292,9 @@ Status: concluida em 2026-08-10.
 - Testes: cobrir servico e fluxo HTML de marcar/desmarcar todos; executar suite automatizada.
 - Rollback: remover endpoint, botao e funcao `set_all_attendance`.
 - Conclusao: tela da partida permite marcar todos os jogadores ativos como presentes e desmarcar todas as presencas apenas quando nao ha sorteio salvo.
+
+## Modernização visual — plano proposto
+1. Inventariar templates, estados e padrões compartilhados; registrar linha de base visual quando possível.
+2. Aplicar identidade visual consistente ao layout e aos componentes dos templates, preservando comportamento e responsividade.
+3. Verificar fluxos, acessibilidade básica e telas em desktop e celular; executar pytest.
+4. Atualizar especificação e contexto com resultados. Rollback: reverter os arquivos da demanda pelo Git, preservando alterações alheias.

@@ -4,23 +4,23 @@
   {% set active_count = players|selectattr("active")|list|length %}
   {% set inactive_count = players|rejectattr("active")|list|length %}
   <section class="space-y-5">
-    <div class="rounded border border-[#affbff] bg-white px-4 py-4 shadow-sm sm:px-5">
+    <div class="rounded-lg border border-[#cbd5df] bg-white px-4 py-4 shadow-sm sm:px-5">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wide text-[#fe6960]">Elenco</p>
+          <p class="text-xs font-semibold uppercase tracking-wide text-[#a34732]">Elenco</p>
           <h1 class="text-2xl font-semibold text-slate-900">Jogadores</h1>
           <p class="text-sm text-slate-600">Cadastro e notas para sorteio.</p>
         </div>
         <div class="grid w-full grid-cols-1 gap-2 sm:w-auto sm:grid-cols-3">
-          <div class="inline-flex items-center gap-2 rounded border border-[#d2fdfe] bg-[#d2fdfe]/40 px-3 py-2 text-sm font-medium text-slate-700">
-            <span class="h-2 w-2 rounded-full bg-[#fe6960]"></span>
+          <div class="inline-flex items-center gap-2 rounded-lg border border-[#f2f4f3] bg-[#f2f4f3]/40 px-3 py-2 text-sm font-medium text-slate-700">
+            <span class="h-2 w-2 rounded-full bg-[#a34732]"></span>
             {{ players|length }} cadastrado(s)
           </div>
-          <div class="inline-flex items-center gap-2 rounded border border-green-200 bg-green-50 px-3 py-2 text-sm font-medium text-green-700">
+          <div class="inline-flex items-center gap-2 rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm font-medium text-green-700">
             <span class="h-2 w-2 rounded-full bg-green-500"></span>
             {{ active_count }} ativo(s)
           </div>
-          <div class="inline-flex items-center gap-2 rounded border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-600">
+          <div class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-600">
             <span class="h-2 w-2 rounded-full bg-slate-400"></span>
             {{ inactive_count }} inativo(s)
           </div>
@@ -29,23 +29,23 @@
     </div>
 
     {% if error %}
-      <div class="rounded border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-800">{{ error }}</div>
+      <div class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-800">{{ error }}</div>
     {% endif %}
     {% if success %}
-      <div class="rounded border border-green-200 bg-green-50 px-3 py-2 text-sm font-medium text-green-800">{{ success }}</div>
+      <div class="rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-sm font-medium text-green-800">{{ success }}</div>
     {% endif %}
 
-    <section class="overflow-hidden rounded border border-[#affbff] bg-white shadow-sm">
-      <div class="border-b border-[#d2fdfe] bg-[#d2fdfe]/35 px-4 py-3">
+    <section class="overflow-hidden rounded-lg border border-[#cbd5df] bg-white shadow-sm">
+      <div class="border-b border-[#f2f4f3] bg-[#f2f4f3]/35 px-4 py-3">
         <h2 class="text-base font-semibold text-slate-900">Importar CSV</h2>
         <p class="text-xs text-slate-600">Adicione jogadores em lote mantendo o mesmo formato de notas.</p>
       </div>
       <form class="flex flex-col gap-3 p-4 sm:flex-row sm:items-end" method="post" action="/jogadores/importar-csv" enctype="multipart/form-data">
         <label class="grid gap-1 text-sm font-medium text-slate-800 sm:flex-1">
           Arquivo CSV
-          <input class="h-10 rounded border border-[#febf97] bg-white px-3 py-2 font-normal text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#fe6960]" name="csv_file" type="file" accept=".csv,text/csv" required>
+          <input class="h-10 rounded-lg border border-[#b8c6cc] bg-white px-3 py-2 font-normal text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#a34732]" name="csv_file" type="file" accept=".csv,text/csv" required>
         </label>
-        <button class="h-10 w-full rounded bg-[#fe6960] px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-[#e85e56] sm:w-auto" type="submit">Importar</button>
+        <button class="h-10 w-full rounded-lg bg-[#a34732] px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-[#833725] sm:w-auto" type="submit">Importar</button>
       </form>
     </section>
 
