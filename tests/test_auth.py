@@ -71,6 +71,9 @@ def test_invalid_login_shows_error(client: TestClient, db_session: Session) -> N
 
     assert response.status_code == 200
     assert "Usuario ou PIN invalidos" in response.text
+    assert 'role="alert"' in response.text
+    assert 'name="username"' in response.text
+    assert 'name="pin"' in response.text
 
 
 def test_invalid_session_cookie_redirects_to_login(client: TestClient, db_session: Session) -> None:

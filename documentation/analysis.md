@@ -244,3 +244,8 @@ A lista é carregada por nome em `app/services/players.py`; a média é calculad
 
 ## Favicon e modo escuro — análise
 `base.html` usa Tailwind CDN e HTMX, sem favicon ou sistema de tema. Templates usam classes explícitas em numerosas telas e estados; modo escuro exige revisão transversal de texto, fundos, controles, alertas e SVGs. A aplicação não monta diretório estático atualmente. Alternativas incluem favicon embutido ou servir arquivo local; preferir solução simples compatível com deploy. Riscos: contraste em combinações semânticas, navegação HTMX e armazenamento indisponível.
+
+## Tela inicial e identidade — análise
+`app/templates/home.html` apresenta título, descrição e três links; `base.html` provê menu, paleta e temas. Propõe-se composição de destaque, símbolo SVG e acessos melhor hierarquizados. É necessário preservar links, contraste e responsividade nos dois temas, sem métricas fictícias ou dependências.
+
+Complemento: `auth/login.html` usa POST `/login` com `username` e `pin`; aplicar a identidade preservando contrato, mensagens e comportamento de autenticação.

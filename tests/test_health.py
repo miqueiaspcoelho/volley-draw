@@ -6,6 +6,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
+from app.auth import require_auth
 from app.db.base import Base
 from app.db.session import get_db
 from app.main import create_app
@@ -35,6 +36,7 @@ def test_healthcheck_returns_ok(client: TestClient) -> None:
 
 
 def test_home_renders_base_page(client: TestClient) -> None:
+    client.app.dependency_overrides[require_auth] = lambda: None
     response = client.get("/")
 
     assert response.status_code == 200
@@ -42,4 +44,6 @@ def test_home_renders_base_page(client: TestClient) -> None:
     assert 'rel="icon" type="image/svg+xml"' in response.text
     assert 'data-theme-toggle' in response.text
     assert 'volley-theme' in response.text
+    assert "O jogo começa" in response.text
+    assert all(f'href="{path}"' in response.text for path in ("/jogadores", "/partidas", "/historico"))
     assert 'html[data-theme="dark"] [data-match-list] a:hover { background-color: #3b5262; }' in response.text

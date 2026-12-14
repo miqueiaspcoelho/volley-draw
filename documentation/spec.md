@@ -285,3 +285,6 @@ Consultar [especificação 0011](0011-player-overall-sorting.md); aguardando apr
 
 ## Demanda em análise: favicon e modo escuro
 Consultar [especificação 0014](0014-favicon-dark-mode.md); aguardando aprovação.
+
+## Demanda em análise: tela inicial e identidade
+Consultar [especificação 0016](0016-home-identity.md); aguardando aprovação.

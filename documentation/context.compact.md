@@ -146,3 +146,10 @@ Favicon e modo escuro implementados; 70 testes aprovados, lógica de preferênci
 
 ## Issue 0015.2026 — Contraste nas partidas
 As listas de partidas e hist?rico usam fundo escuro ao passar o mouse no tema escuro. Contraste calculado: 7,31:1 para texto principal e 5,45:1 para texto secundário. pytest: 70 aprovados. Pendente conferência visual em navegador.
+
+## Tela inicial e identidade
+Proposta: destaque inspirador, símbolo SVG de vôlei e acessos existentes valorizados, com compatibilidade claro/escuro. Referência: `documentation/0016-home-identity.md`; aguardando aprovação.
+
+Complemento: aplicar a mesma identidade na tela de login preservando autenticação e mensagens. Aguardando aprovação do conjunto.
+
+Tela inicial e login atualizados; 70 testes aprovados. Pendente inspeção visual em navegador, nos dois temas e em desktop/celular.

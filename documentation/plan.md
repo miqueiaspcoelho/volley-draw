@@ -321,3 +321,10 @@ Adicionar seletor e valor da média apresentada em `players/_list.html`; ordenar
 2. Implementar seleção persistente de tema e controle acessível nas telas, incluindo login.
 3. Adaptar superfícies, textos e estados dos templates para modo escuro preservando tema claro e fluxos.
 4. Testar preferência, favicon e contraste, executar pytest e verificar visualmente quando possível; atualizar especificação e contexto. Rollback pelos arquivos da demanda.
+
+## Tela inicial e identidade — plano
+1. Atualizar `home.html` com composição, mensagem e marca SVG, mantendo rotas.
+2. Verificar responsividade, contraste nos temas e acessibilidade básica; atualizar testes da página e executar pytest.
+3. Registrar validações e limitações. Rollback pelo template e testes da demanda.
+
+Complemento: atualizar também `auth/login.html` e testar acesso, erro e preservação dos campos.
