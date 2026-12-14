@@ -124,3 +124,6 @@ Implementado e testado: 70 testes aprovados. Pendente conferência interativa em
 
 ## Issue 0009.2026 — Ações de jogadores
 A edição agora navega diretamente ao formulário aberto por âncora, evitando a substituição da página inteira pelo HTMX. Cadastro ocupa a largura disponível com ícone de adição; importação fica no canto superior com ícone e painel próprio. Testes: 70 aprovados. A posição de rolagem e a aparência ainda dependem de validação no navegador.
+
+## Issue 0010.2026 — Rolagem ao alterar status
+A ação de ativar/desativar usa envio convencional e retorna ao cartão do jogador por âncora, evitando substituir o body via HTMX. Testes: 70 aprovados, incluindo redirecionamento e ambos os estados. Pendente validar a posição de rolagem no navegador.

@@ -90,7 +90,7 @@ async def toggle_player_active_page(player_id: int, request: Request, db: Sessio
         set_player_active(db, player_id, active)
     except PlayerNotFoundError:
         return _render_page(request, db, error="Jogador nao encontrado.", status_code=404)
-    return _redirect_players()
+    return RedirectResponse(f"/jogadores#player-{player_id}", status_code=status.HTTP_303_SEE_OTHER)
 
 
 def _render_page(

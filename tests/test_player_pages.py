@@ -117,8 +117,15 @@ def test_players_page_edits_and_deactivates_player(client: TestClient) -> None:
     )
     assert "David Lima" in updated.text
 
-    inactive = client.post("/jogadores/1/ativo", data={"active": "false"}, follow_redirects=True)
+    redirect = client.post("/jogadores/1/ativo", data={"active": "false"}, follow_redirects=False)
+    assert redirect.status_code == 303
+    assert redirect.headers["location"] == "/jogadores#player-1"
+    inactive = client.get("/jogadores")
+    assert 'id="player-1"' in inactive.text
     assert "Inativo" in inactive.text
+    activated = client.post("/jogadores/1/ativo", data={"active": "true"}, follow_redirects=False)
+    assert activated.headers["location"] == "/jogadores#player-1"
+    assert 'data-player-status="active"' in client.get("/jogadores").text
 
 
 def test_players_page_imports_csv_file(client: TestClient) -> None:
