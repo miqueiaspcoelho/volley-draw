@@ -148,4 +148,5 @@ def test_player_card_shows_skills_and_search(client: TestClient) -> None:
     assert 'href="/jogadores/1/editar"' in response.text
     assert 'action="/jogadores/1/ativo"' in response.text
     assert '<polygon points=' in response.text
-    assert all(f'>{label}</text>' in response.text for label in ("Saque", "Recep??o", "Levantamento", "Ataque", "Bloqueio"))
+    assert all(f'>{initial}</text>' in response.text for initial in ("S", "R", "L", "A", "B"))
+    assert all(f'>{label} ({initial})</dt>' in response.text for label, initial in (("Saque", "S"), ("Recep\u00e7\u00e3o", "R"), ("Levantamento", "L"), ("Ataque", "A"), ("Bloqueio", "B")))

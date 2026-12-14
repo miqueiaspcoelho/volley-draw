@@ -111,3 +111,6 @@ Cartões e busca implementados; pytest: 68 aprovados. Pendentes: validação vis
 
 ## Issue 0006.2026 — Legendas do radar
 Adicionados os nomes das cinco habilidades junto aos respectivos eixos do gráfico. Mantidos os cartões e as notas numéricas; a área interna do SVG foi ajustada para acomodar as legendas. Testes: 68 aprovados. Validação visual em navegador não realizada.
+
+## Issue 0007.2026 — Legendas do gráfico
+Gráfico usa iniciais e recupera escala; nomes das habilidades mostram as iniciais ao lado dos valores. Testes: 68 aprovados. Validação visual em navegador pendente.
