@@ -165,3 +165,6 @@ Tela inicial ocupa largura disponível e considera altura do cabeçalho, com com
 
 ## Issue 0019.2026 — Símbolo e favicon
 Redesenhada a bola do símbolo e do favicon com faixas curvas inspiradas na referência. pytest: 70 aprovados. Pendente conferir a aparência em navegador e no tamanho reduzido da aba. Imagens de referência permanecem não versionadas.
+
+## Issue 0020.2026 — Transições de hover
+Transições de destaque ajustadas para 300 ms em elementos com hover, respeitando preferência de movimento reduzido. pytest: 70 aprovados. Fluidez visual não validada em navegador.

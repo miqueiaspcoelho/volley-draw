@@ -26,6 +26,10 @@
       })();
     </script>
     <style>
+      [class*="hover:"] { transition-property: color, background-color, border-color, box-shadow, transform; transition-duration: 300ms; transition-timing-function: ease; }
+      @media (prefers-reduced-motion: reduce) {
+        [class*="hover:"] { transition-duration: 0ms; }
+      }
       html[data-theme="dark"] body { background: #101923; color: #edf3f8; }
       html[data-theme="dark"] [class~="bg-white"], html[data-theme="dark"] [class~="bg-white/85"], html[data-theme="dark"] [class~="bg-white/70"] { background-color: #1b2a38; }
       html[data-theme="dark"] [class~="bg-[#f2f4f3]"], html[data-theme="dark"] [class~="bg-[#f2f4f3]/25"], html[data-theme="dark"] [class~="bg-[#f2f4f3]/30"], html[data-theme="dark"] [class~="bg-[#f2f4f3]/35"], html[data-theme="dark"] [class~="bg-[#f2f4f3]/40"], html[data-theme="dark"] [class~="bg-[#f2f4f3]/50"], html[data-theme="dark"] [class~="bg-[#e8edf0]"], html[data-theme="dark"] [class~="bg-[#e8edf0]/55"], html[data-theme="dark"] [class~="bg-[#e8edf0]/60"], html[data-theme="dark"] [class~="bg-[#e8edf0]/70"], html[data-theme="dark"] [class~="bg-slate-50"], html[data-theme="dark"] [class~="bg-slate-100"], html[data-theme="dark"] [class~="bg-slate-200"], html[data-theme="dark"] [class~="bg-[#cbd5df]"], html[data-theme="dark"] [class~="bg-[#b8c6cc]"] { background-color: #273a49; }
