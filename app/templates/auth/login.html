@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <section class="mx-auto grid max-w-4xl overflow-hidden rounded-2xl border border-[#cbd5df] bg-white shadow-sm md:grid-cols-2">
-    <div class="relative overflow-hidden bg-[#172b3a] px-6 py-9 text-white sm:px-10 sm:py-12">
+  <section class="mx-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-[#cbd5df] bg-white shadow-sm md:grid-cols-2">
+    <div class="relative overflow-hidden bg-[#172b3a] px-6 py-6 text-white sm:px-10 md:py-10">
       <p class="text-xs font-bold uppercase tracking-[0.25em] text-[#e5b5a5]">Volley Draw · Juntos em quadra</p>
       <h1 class="mt-5 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">Toda partida começa com pessoas.</h1>
       <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">Organize seu elenco, forme os times e aproveite cada jogo.</p>
-      <div class="mt-7 flex justify-center" aria-hidden="true">{% include "_brand_mark.html" %}</div>
+      <div class="mt-7 hidden justify-center md:flex" aria-hidden="true">{% include "_brand_mark.html" %}</div>
     </div>
-    <div class="flex flex-col justify-center px-6 py-9 sm:px-10 sm:py-12">
+    <div class="flex flex-col justify-center px-6 py-6 sm:px-10 md:py-10">
       <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#a34732]">Bem-vindo de volta</p>
       <h2 class="mt-2 text-2xl font-bold">Entrar</h2>
       <p class="mt-2 text-sm text-slate-600">Informe seu usuário e PIN para acessar.</p>

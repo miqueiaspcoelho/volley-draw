@@ -153,3 +153,9 @@ Proposta: destaque inspirador, símbolo SVG de vôlei e acessos existentes valor
 Complemento: aplicar a mesma identidade na tela de login preservando autenticação e mensagens. Aguardando aprovação do conjunto.
 
 Tela inicial e login atualizados; 70 testes aprovados. Pendente inspeção visual em navegador, nos dois temas e em desktop/celular.
+
+## Issue 0017.2026 — Ícones da tela inicial
+Substituídas as setas por ícones SVG de pessoa, placar e histórico, preservando links e layout. pytest: 70 aprovados. Conferência visual em navegador pendente.
+
+## Ajuste visual do login
+Área principal considera a altura disponível após o controle de tema; conteúdo é compacto em telas pequenas e símbolo compartilhado foi redesenhado. pytest: 70 aprovados. Pendente conferir proporções e rolagem em dispositivos reais; alturas extremas ou zoom podem exigir rolagem para manter formulário acessível. Aguardando identificador da issue para commit.
